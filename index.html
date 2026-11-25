@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>g-log</title>
+<link rel="icon" type="image/png" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 로그인 화면 (js/app.js가 채워요) -->
+<div id="login" hidden></div>
+
+<!-- 서비스 화면: 왼쪽 사이드바(데스크톱) / 위쪽 줄 / 본문 / 모바일 아래쪽 메뉴 -->
+<div id="app" class="min-h-screen bg-[#fbfcfa] text-[#202a25] lg:pl-[264px]" hidden>
+  <aside id="sidebar" aria-label="사이드바" class="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col border-r border-[#e5e8e4] bg-white px-4 pb-5 pt-5 lg:flex"></aside>
+  <div id="topbar"></div>
+  <main id="view"></main>
+  <div id="mobilenav"></div>
+</div>
+
+<!-- 알림·계정 팝오버 (모달이 아니에요) -->
+<div id="popover-root"></div>
+
+<!-- 모달이 열리면 여기에 그려져요 -->
+<div id="modal-root"></div>
+
+<div id="toast" role="status" aria-live="polite"
+     class="pointer-events-none fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 translate-y-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white opacity-0 shadow-lg transition lg:bottom-8"></div>
+
+<!-- 순서가 중요해요: 아이콘 → 데이터 → 공통 컴포넌트 → 그래프 → 이벤트 → 화면들 → 앱 -->
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/core.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/pots.js"></script>
+<script src="js/pot-detail.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/advice.js"></script>
+<script src="js/community.js"></script>
+<script src="js/account.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

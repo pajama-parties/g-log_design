@@ -1,0 +1,401 @@
+/* 스타일 원본. 이 파일을 고치면 아래 명령으로 css/style.css를 다시 만들어요.
+     npm run build:css
+   (index.html과 js 파일 안에 적힌 Tailwind 클래스를 읽어서, 쓰는 것만 정적인 CSS로 만들어 줘요.
+    그래서 서비스를 띄울 때는 css/style.css 하나만 불러오면 되고 Tailwind는 필요 없어요.) */
+@import "tailwindcss";
+
+@source "../index.html";
+@source "../js";
+
+/* 브랜드 색 (6차): 로고의 밝은 초록을 중심으로 써요.
+   Tailwind 클래스로 bg-brand, text-brand-ink, bg-brand-tint 처럼 쓸 수 있어요. 값을 바꾸면 화면 전체가 같이 바뀌어요. */
+@theme {
+  --color-brand: #2b8555;        /* 주 버튼, 선택한 메뉴·탭·칩 (흰 글자와 대비 4.5 이상) */
+  --color-brand-hover: #237049;  /* 주 버튼에 마우스를 올렸을 때 */
+  --color-brand-bright: #45a874; /* 로고의 밝은 초록: 그래프 선, 진행 막대, 강조 선 */
+  --color-brand-ink: #1f6b45;    /* 연한 초록 면 위의 글자, 링크 */
+  --color-brand-deep: #14492f;   /* 로고의 짙은 초록 */
+  --color-brand-mint: #c9f0db;   /* 로고의 민트: 아바타, 짙은 면 위 체크 */
+  --color-brand-tint: #e5f6ec;   /* 연한 초록 면: 아이콘 칸, 보조 버튼, 선택한 메뉴 바탕 */
+  --color-brand-band: #d4efdf;   /* 그래프 안 적정 범위 띠 */
+  --color-offline: #6a5a9c;      /* 오프라인 글자·점 (보라) */
+  --color-offline-tint: #efecf7; /* 오프라인 칩 바탕 */
+}
+
+@layer base {
+  :root {
+    font-family: "Noto Sans KR", sans-serif;
+    color: #202a25;
+    background: #f7f8f5;
+    font-synthesis: none;
+  }
+
+  body {
+    min-width: 320px;
+    /* 한국어 문장이 단어 중간에서 끊기지 않게 해요 (조언·알림 문장 줄바꿈 개선) */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    min-height: 100vh;
+    background: #fbfcfa;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* 화분 상태 칩 색 (건조·적정·과습·오프라인·수집대기) */
+@layer components {
+  .status-chip {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.32rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .status-건조 {
+    background: #fff0eb;
+    color: #a84832;
+  }
+
+  .status-적정 {
+    background: #e9f5ec;
+    color: #38704b;
+  }
+
+  .status-과습 {
+    background: #eaf1fa;
+    color: #3c6392;
+  }
+
+  .status-오프라인 {
+    background: #efecf7;
+    color: #5b4b8a;
+  }
+
+  .status-수집대기 {
+    background: #f0f1ed;
+    color: #747970;
+  }
+
+  /* 스켈레톤 로딩: 회색 막대 위로 빛이 지나가요 */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: #edf0ec;
+  }
+
+  .skeleton::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 65%), transparent);
+    animation: shimmer 1.2s infinite;
+  }
+}
+
+.login-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.login-orb-one {
+  width: 440px;
+  height: 440px;
+  right: -150px;
+  top: -170px;
+  background: rgb(209 223 213 / 55%);
+}
+
+.login-orb-two {
+  width: 340px;
+  height: 340px;
+  left: -140px;
+  bottom: -170px;
+  background: rgb(229 222 198 / 45%);
+}
+
+.sensor-rail-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cfd5d1 transparent;
+}
+
+.sensor-rail-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.sensor-rail-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #cfd5d1;
+}
+
+/* 적정 범위 슬라이더 (두 개의 핸들) */
+.range-control {
+  height: 2rem;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.range-control::-webkit-slider-runnable-track {
+  height: 0;
+  background: transparent;
+}
+
+.range-control::-webkit-slider-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.625rem;
+  appearance: none;
+  border: 3px solid white;
+  border-radius: 999px;
+  background: #2b8555;
+  box-shadow: 0 2px 8px rgb(31 55 44 / 24%);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.range-control::-moz-range-track {
+  height: 0;
+  background: transparent;
+}
+
+.range-control::-moz-range-thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 3px solid white;
+  border-radius: 999px;
+  background: #2b8555;
+  box-shadow: 0 2px 8px rgb(31 55 44 / 24%);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+/* 줄 수 제한 (커뮤니티 글 접기) */
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* 사이드바 메뉴: 선택한 칸 왼쪽의 밝은 초록 선 */
+.side-link[aria-current="page"]::before {
+  position: absolute;
+  left: -12px;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-brand-bright);
+  content: "";
+}
+
+/* 알림·계정 팝오버가 나타날 때 */
+.pop-in {
+  animation: pop-in 0.16s ease-out;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.advice-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #c8d0cb transparent;
+}
+
+.advice-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.advice-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #c8d0cb;
+}
+
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 대시보드 배치 (js/dashboard.js) — 1920×1080에서 스크롤 없이 한 화면에 들어오게 (g-log_5th 배치 참고)
+   좁은 화면: 위아래로 쌓기 / 1024px~: 요약 타일 한 줄 + (확인할 화분 | 그래프) / 1536px~: 확인할 화분 | 타일 2칸 | 그래프 */
+.dash-row1,
+.dash-row2 {
+  display: grid;
+  gap: 12px;
+}
+
+.dash-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dash-tiles > :last-child {
+  grid-column: 1 / -1;
+}
+
+/* 화분 빠른 선택: 가로로 밀어 보는 줄 */
+.dash-rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+
+.dash-rail > * {
+  flex: 0 0 156px;
+  scroll-snap-align: start;
+}
+
+.dash-chart {
+  height: 200px;
+}
+
+@media (min-width: 640px) {
+  .dash-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dash-tiles > :last-child {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dash-row1 {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .dash-row1 > .dash-tiles {
+    order: -1;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .dash-row2 {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  }
+}
+
+@media (min-width: 1536px) {
+  .dash-row1,
+  .dash-row2,
+  .dash-tiles {
+    gap: 16px;
+  }
+
+  .dash-row1 {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr);
+  }
+
+  .dash-row1 > .dash-tiles {
+    order: 0;
+    grid-column: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+
+  .dash-row1 > .dash-tiles > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .dash-row1 > .dash-tiles > * {
+    padding: 14px 16px;
+  }
+
+  /* 좁은 타일에서 이름이 두 줄로 꺾이지 않게: 상태는 타일 위쪽 색 띠로 보여요 */
+  .dash-row1 > .dash-tiles .status-chip {
+    display: none;
+  }
+
+  .dash-chart {
+    height: 190px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-screen {
+    padding-bottom: 24px;
+  }
+}
+
+/* 화분 빠른 선택 카드 안 (ui.PotSelectCard) */
+.pot-pick {
+  gap: 8px;
+}
+
+.pot-pick-value {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.pot-pick-unit {
+  margin-left: 1px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pot-pick-bar {
+  position: relative;
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: #e9ece8;
+}
+
+.pot-pick-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: #bfe3cc;
+}
+
+.pot-pick-mark {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgb(23 33 29 / 25%);
+  transform: translateY(-50%);
+}
+
+.pot-pick[aria-pressed="true"] .pot-pick-bar {
+  background: rgb(255 255 255 / 22%);
+}
+
+.pot-pick[aria-pressed="true"] .pot-pick-band {
+  background: rgb(255 255 255 / 45%);
+}

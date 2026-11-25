@@ -1,0 +1,13 @@
+{
+  "name": "g-log-frontend",
+  "private": true,
+  "description": "g-log 프론트엔드. css/style.css는 css/input.css에서 만들어요 (npm run build:css)",
+  "scripts": {
+    "build:css": "tailwindcss -i css/input.css -o css/style.css --minify",
+    "watch:css": "tailwindcss -i css/input.css -o css/style.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}
