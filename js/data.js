@@ -18,7 +18,8 @@
   var ENDPOINTS = {
     pots: '/pots', // 대시보드용 화분 요약 + 시간별/주간 수분값 + watering { lastAt, intervalDays }
     managedPots: '/pots/managed', // 화분 목록/상세용
-    notices: '/notices', // 알림함
+    notices: '/notices', // 알림함 (내 화분의 건조·과습·오프라인·조언 알림)
+    announcements: '/announcements', // 공지사항 (운영자가 올리는 서비스 안내, 최신순)
     advices: '/advices', // 조언 기록
     posts: '/community/posts', // 커뮤니티 글 (댓글 comments[] 포함, 최신순)
     weekly: '/notices/weekly', // 알림함 '지난 7일 요약' (화분별 경보 횟수)
@@ -71,6 +72,18 @@
       { id: 4, tone: '오프라인', pot: '침실 스투키', title: '센서 신호가 끊겼어요', body: '3시간 넘게 측정값이 오지 않았어요. 센서 전원과 2.4GHz 와이파이 연결을 확인해 주세요.', time: '오후 9:42', group: '어제', unread: true },
       { id: 5, tone: '적정', pot: '베란다 바질', title: '수분이 적정 범위로 돌아왔어요', body: '물을 준 뒤 수분이 62%까지 회복됐어요. 당분간 지금처럼 지켜보면 돼요.', time: '화요일', group: '이번 주', unread: false },
       { id: 6, tone: '안내', pot: '방울토마토 텃밭', title: '센서 연결이 완료됐어요', body: '첫 측정값을 받았어요. 이제 1시간마다 토양 수분이 기록돼요.', time: '월요일', group: '이번 주', unread: false }
+    ],
+
+    /* 공지사항: 서비스 점검, 기능 변경 같은 운영 안내. at은 올린 시각(ms) */
+    announcements: [
+      { id: 'a4', at: NOW - 1 * DAY, title: '정기 서버 점검 안내 (새벽 2시~4시)',
+        body: '점검하는 동안에는 센서 값을 받지 못하고, 점검이 끝나면 센서가 그동안 모아 둔 값을 다시 보내요. 점검 시간에는 알림이 늦게 갈 수 있어요.' },
+      { id: 'a3', at: NOW - 3 * DAY, title: '화분 등록 방식이 바뀌었어요',
+        body: '이제 센서 설정 화면에 집 Wi-Fi와 등록 코드만 넣으면 등록이 끝나요. 등록 코드는 내 식물 화면의 \'화분 등록\'에서 받을 수 있고, 10분 동안 쓸 수 있어요.' },
+      { id: 'a2', at: NOW - 6 * DAY, title: '카카오 알림톡은 준비 중이에요',
+        body: '카카오 공식 딜러사와 계약하고 메시지 양식 심사를 마치면 알림톡으로도 알림을 보내 드릴게요. 그전까지는 웹 알림함에서 확인해 주세요.' },
+      { id: 'a1', at: NOW - 14 * DAY, title: 'g-log 6차 화면을 열었어요',
+        body: '왼쪽 사이드바와 기능 찾기(Ctrl+K)가 생겼어요. 내 화분의 알림은 알림함에서, 서비스 소식은 오른쪽 위 공지사항에서 확인할 수 있어요.' }
     ],
 
     advices: [
@@ -191,7 +204,7 @@
 
   /* ---------- 화면이 쓰는 저장소 ---------- */
   GL.store = {
-    pots: [], managedPots: [], notices: [], advices: [], posts: [], weekly: [],
+    pots: [], managedPots: [], notices: [], announcements: [], advices: [], posts: [], weekly: [],
     user: null, // 내 정보(객체). 서버에서는 [ {...} ] 로 받아 첫 번째 값을 써요
     visuals: {}, // 화분별 이미지 설정 { 화분id: { icon, color, photo } }
     loaded: {}, // 이름별 로딩 완료 여부
@@ -210,6 +223,21 @@
   GL.setPref = function (key, value) {
     GL.prefs[key] = value;
     try { localStorage.setItem(PREF_KEY, JSON.stringify(GL.prefs)); } catch (e) { /* 저장할 수 없어도 화면은 바뀌어요 */ }
+  };
+
+  /* 공지사항 읽음 표시: 읽은 공지 id는 이 브라우저에만 기억해요 (서버가 생기면 서버에 저장해도 돼요) */
+  var ANN_KEY = 'glog.announcementsRead';
+  GL.readAnnouncements = function () {
+    try { return JSON.parse(localStorage.getItem(ANN_KEY) || '[]'); } catch (e) { return []; }
+  };
+  GL.unreadAnnouncements = function () {
+    var read = GL.readAnnouncements();
+    return GL.store.announcements.filter(function (a) { return read.indexOf(a.id) < 0; }).length;
+  };
+  GL.markAnnouncementsRead = function () {
+    var read = GL.readAnnouncements();
+    GL.store.announcements.forEach(function (a) { if (read.indexOf(a.id) < 0) read.push(a.id); });
+    try { localStorage.setItem(ANN_KEY, JSON.stringify(read)); } catch (e) { /* 저장할 수 없어도 계속해요 */ }
   };
 
   /* names를 모두 받아오면 done()을 불러요. 이미 받은 데이터는 다시 받지 않아요. */
@@ -243,7 +271,7 @@
   };
 
   GL.resetData = function () {
-    ['pots', 'managedPots', 'notices', 'advices', 'posts', 'weekly'].forEach(function (n) { GL.store[n] = []; });
+    ['pots', 'managedPots', 'notices', 'announcements', 'advices', 'posts', 'weekly'].forEach(function (n) { GL.store[n] = []; });
     GL.store.user = null;
     GL.store.visuals = {};
     GL.store.loaded = {};

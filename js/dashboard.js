@@ -33,19 +33,17 @@
   /* ---------- 1줄 가운데: 상태 요약 타일 ---------- */
   function summaryTiles(pots, loading) {
     if (loading) {
-      return '<section class="dash-tiles rounded-2xl bg-[#f2f4f1] p-3">' + [1, 2, 3, 4, 5].map(function () {
+      return '<section class="dash-tiles rounded-2xl bg-[#f2f4f1] p-3">' + [1, 2, 3, 4].map(function () {
         return '<div class="rounded-xl bg-white p-4">' + ui.Skeleton('h-4 w-14') + ui.Skeleton('mt-4 h-7 w-12') + '</div>';
       }).join('') + '</section>';
     }
     var count = function (s) { return pots.filter(function (p) { return p.status === s; }).length; };
-    var online = pots.filter(function (p) { return p.status !== '오프라인'; }).length;
     return (
       '<section aria-label="화분 상태 요약" class="dash-tiles rounded-2xl bg-[#f2f4f1] p-3">' +
       ui.StatTile({ label: '건조', value: count('건조') + '개', status: '건조', action: 'dash-tile' }) +
       ui.StatTile({ label: '과습', value: count('과습') + '개', status: '과습', action: 'dash-tile' }) +
       ui.StatTile({ label: '적정', value: count('적정') + '개', status: '적정', action: 'dash-tile' }) +
       ui.StatTile({ label: '오프라인', value: count('오프라인') + '개', status: '오프라인', action: 'dash-tile' }) +
-      ui.StatTile({ label: '센서 연결', value: online + ' / ' + pots.length, status: '연결', action: 'dash-tile', filter: '전체' }) +
       '</section>'
     );
   }

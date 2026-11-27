@@ -149,6 +149,7 @@
     GL.modal.open(addModalHtml(), function () { stopTimers(); add = null; });
   }
 
+  GL.pots = { openAdd: openAdd };
   GL.on('pots-add', openAdd);
   GL.onInput('add-name', function (el) { add.name = el.value; });
   GL.onInput('add-plant', function (el) { add.plantType = el.value; });

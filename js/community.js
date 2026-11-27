@@ -150,11 +150,12 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-action="community-open"]')) GL.go('/community/' + encodeURIComponent(e.target.dataset.id));
   });
-  /* 위쪽 검색 버튼 / 대시보드 검색 버튼: 커뮤니티로 가서 검색칸에 커서를 둬요 */
-  GL.on('community-search-go', function () {
+  /* 기능 찾기의 '커뮤니티 글 검색': 커뮤니티로 가서 검색칸에 커서를 둬요 */
+  GL.goCommunitySearch = function () {
     GL.go('/community');
     setTimeout(function () { var i = document.querySelector('[data-input="community-search"]'); if (i) i.focus(); }, 60);
-  });
+  };
+  GL.on('community-search-go', GL.goCommunitySearch);
 
   /* ---------- 상세 화면 ---------- */
   function detailSkeleton() {

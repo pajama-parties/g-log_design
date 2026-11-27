@@ -3,7 +3,7 @@
 5차(g-log_5th)를 바탕으로 팀 피드백(5차·sh 비교)을 반영한 버전이에요. React 없이 브라우저에서 바로 돌아가요.
 
 ## 6차에서 바뀐 점
-- 전체: 위쪽 메뉴 → **왼쪽 사이드바**(모바일은 위쪽 줄 + 아래 메뉴), **브랜드 로고 복원**(`img/logo.png`, 파비콘 `img/mark.png`), **밝은 초록 브랜드 색**(`css/input.css`의 `@theme`), 작은 글씨 키움(9~11px → 12~13px, 흐린 회색 글자 진하게), 모든 화면을 `ui.Page` + `ui.PageHeader` + `ui.SectionHead`로 같은 여백·정렬, 한국어 줄바꿈(`word-break: keep-all`). 로그인 화면은 디자인 유지, 로고만 교체.
+- 전체: 위쪽 메뉴 → **왼쪽 사이드바**(모바일은 위쪽 줄 + 아래 메뉴, 데스크톱은 로고 옆 버튼으로 **접기/펴기** — 접으면 아이콘만, 고른 상태는 브라우저에 기억), **브랜드 로고 복원**(`img/logo.png`, 파비콘 `img/mark.png`), **밝은 초록 브랜드 색**(`css/input.css`의 `@theme`), 작은 글씨 키움(9~11px → 12~13px, 흐린 회색 글자 진하게), 모든 화면을 `ui.Page` + `ui.PageHeader` + `ui.SectionHead`로 같은 여백·정렬, 한국어 줄바꿈(`word-break: keep-all`). 로그인 화면은 디자인 유지, 로고만 교체.
 - 대시보드: **1920×1080 한 화면 배치**(g-log_5th 참고). 1줄: 확인할 화분 + **가로 스크롤 빠른 선택** | 상태 요약 5칸(건조·과습·적정·**오프라인(보라)**·센서 연결, 누르면 내 식물 필터로 이동) | **수분 그래프**(Y축 %, 적정 범위 띠 + 점선 경계 + 라벨). 2줄: **모든 화분 물주기 일정 표**(다음 예상 날짜·남은 날) | 오늘 챙길 일. 배치는 `css/input.css`의 `.dash-*` 규칙.
 - 내 식물: 수집 상태 요약 유지, **식물별 수집 상태 펼치기/접기**(모두 펼치기·접기).
 - 알림함: 위쪽 종 버튼 → **읽지 않은 알림 팝오버(논모달)**, 버튼은 오른쪽 아래 `읽음`(테두리) · `화분 보기`(초록)으로 통일, 알림 설정 유지.
@@ -46,7 +46,7 @@
 | BarRow | 막대 한 줄 | label, value, max, color |
 | Stat / StatTile | 큰 숫자 | label, value, size / sub, status |
 | PotSelectCard / CheckRow | 대시보드 화분 선택, 체크 줄 | pot, active / key, title, done |
-| NavMenu | 사이드바/아래 메뉴 | items, active, variant(side·bottom), badges(숫자) |
+| NavMenu | 사이드바/아래 메뉴 | items, active, variant(side·bottom), badges(숫자), collapsed(접힌 사이드바: 아이콘만) |
 | PostItem | 커뮤니티 글 | post, variant(feed·row·compact), toggleAction, expanded |
 | Field / PhotoPicker / FormActions / TextField | 입력 폼 | type, label, name, value, options |
 | ModalShell / ModalClose | 모달 틀 | body, labelledby |

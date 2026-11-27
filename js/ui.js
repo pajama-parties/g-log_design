@@ -310,17 +310,17 @@
     return '<div class="' + (o.cls || '') + '"><p class="text-sm text-[#5f6964]">' + esc(o.label) + '</p><p class="mt-1 text-lg font-bold text-[#26322d]">' + esc(o.value) + '</p></div>';
   };
 
-  /* 상태 요약 타일: { label, value, sub, status(건조·과습·적정·오프라인·연결), action, value(눌렀을 때 필터 값) }
-     상태마다 위쪽 색 선이 달라서 한눈에 구분돼요. */
-  var TILE_BAR = { '건조': 'bg-[#e07a4f]', '과습': 'bg-[#4a7fc1]', '적정': 'bg-brand-bright', '오프라인': 'bg-offline', '연결': 'bg-[#5b6560]' };
+  /* 상태 요약 타일: { label, value, sub, status(건조·과습·적정·오프라인), action, value(눌렀을 때 필터 값) }
+     상태마다 위쪽 색 선이 달라서 한눈에 구분돼요. 이름과 개수 사이 여백, 좁을 때 칩 숨기기는 css/input.css의 .stat-tile이 맡아요. */
+  var TILE_BAR = { '건조': 'bg-[#e07a4f]', '과습': 'bg-[#4a7fc1]', '적정': 'bg-brand-bright', '오프라인': 'bg-offline' };
   ui.StatTile = function (o) {
     var tag = o.action ? 'button' : 'div';
     var act = o.action ? ' data-action="' + o.action + '" data-value="' + esc(o.filter || o.status) + '"' : '';
     return (
-      '<' + tag + act + ' class="relative overflow-hidden rounded-xl bg-white p-4 text-left transition 2xl:p-5 ' + (o.action ? 'hover:-translate-y-0.5 hover:shadow-sm' : '') + '">' +
-      '<span class="absolute inset-x-0 top-0 h-1 ' + (TILE_BAR[o.status] || TILE_BAR['연결']) + '"></span>' +
-      '<div class="flex items-center justify-between gap-2"><p class="text-sm font-bold text-[#3f4b45]">' + esc(o.label) + '</p>' + (o.status === '연결' ? '' : ui.StatusChip(o.status)) + '</div>' +
-      '<p class="mt-3 text-[28px] font-bold leading-none tracking-[-0.04em] text-[#1a251f] 2xl:text-[32px]">' + esc(o.value) + '</p>' +
+      '<' + tag + act + ' class="stat-tile relative overflow-hidden rounded-xl bg-white p-4 text-left transition 2xl:p-5 ' + (o.action ? 'hover:-translate-y-0.5 hover:shadow-sm' : '') + '">' +
+      '<span class="absolute inset-x-0 top-0 h-1 ' + (TILE_BAR[o.status] || 'bg-offline') + '"></span>' +
+      '<div class="flex items-center justify-between gap-2"><p class="stat-tile-label text-sm font-bold text-[#3f4b45]">' + esc(o.label) + '</p>' + ui.StatusChip(o.status) + '</div>' +
+      '<p class="stat-tile-value text-[28px] font-bold leading-none tracking-[-0.04em] text-[#1a251f] 2xl:text-[32px]">' + esc(o.value) + '</p>' +
       (o.sub ? '<p class="mt-2 text-[13px] text-[#5f6964]">' + esc(o.sub) + '</p>' : '') + '</' + tag + '>'
     );
   };
@@ -361,7 +361,7 @@
   };
 
   /* ---------- 메뉴 ----------
-     { items: [{label, path, icon}], active, variant: 'side'(데스크톱 왼쪽 사이드바) | 'bottom'(모바일 아래), badges: { 라벨: 숫자 } } */
+     { items: [{label, path, icon}], active, variant: 'side'(데스크톱 왼쪽 사이드바) | 'bottom'(모바일 아래), badges: { 라벨: 숫자 }, collapsed(side에서 아이콘만) } */
   ui.NavMenu = function (o) {
     var bottom = o.variant === 'bottom', badges = o.badges || {};
     var links = o.items.map(function (m) {
@@ -371,6 +371,14 @@
         var cls = 'relative flex min-w-[58px] flex-col items-center gap-1 rounded-lg py-1.5 text-xs font-semibold ' + (on ? 'text-brand' : 'text-[#6b7570]');
         return '<a href="#' + m.path + '"' + (on ? ' aria-current="page"' : '') + ' class="' + cls + '">' + (on ? '<span class="absolute -top-2.5 h-1 w-8 rounded-full bg-brand-bright"></span>' : '') +
           '<span class="relative">' + icon(m.icon, 21) + (n ? '<span class="absolute -right-1.5 -top-1 h-2 w-2 rounded-full bg-[#bc493f] ring-2 ring-white"></span>' : '') + '</span><span>' + esc(m.label) + '</span></a>';
+      }
+      if (o.collapsed) {
+        // 접힌 사이드바: 아이콘만 보이고, 이름은 마우스를 올리면(title) / 화면 읽기 프로그램(aria-label)으로 알려줘요
+        return (
+          '<a href="#' + m.path + '"' + (on ? ' aria-current="page"' : '') + ' title="' + esc(m.label) + '" aria-label="' + esc(m.label) + (n ? ', 안 읽은 알림 ' + n + '개' : '') + '" class="side-link relative mx-auto flex h-12 w-12 items-center justify-center rounded-xl transition ' +
+          (on ? 'bg-brand-tint text-brand' : 'text-[#7a847f] hover:bg-[#f0f3ef] hover:text-[#1d2924]') + '">' + icon(m.icon, 20) +
+          (n ? '<span class="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-[#bc493f] ring-2 ring-white"></span>' : '') + '</a>'
+        );
       }
       return (
         '<a href="#' + m.path + '"' + (on ? ' aria-current="page"' : '') + ' class="side-link relative flex h-12 items-center gap-3 rounded-xl px-3.5 text-[15px] font-semibold transition ' +

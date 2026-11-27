@@ -25,15 +25,14 @@
     return true;
   }
 
-  /* 알림 버튼 두 개: '읽음 처리'(테두리) 와 '화분 보기'(초록) — 알림함과 위쪽 알림 창이 같은 버튼을 써요 */
-  function noticeActions(n, small) {
-    var h = small ? 'h-8 px-3 text-[13px]' : 'h-9 px-4 text-sm';
+  /* 알림 버튼 두 개: '읽음 처리'(테두리) 와 '화분 보기'(초록) — 알림함에서 써요 */
+  function noticeActions(n) {
+    var h = 'h-9 px-4 text-sm';
     return (
       (n.unread ? '<button data-action="notice-read" data-id="' + n.id + '" class="flex items-center gap-1 rounded-lg border border-[#d8ded9] bg-white font-bold text-[#46524c] hover:bg-[#f4f6f3] ' + h + '">' + icon('check', 14) + '읽음</button>' : '') +
       '<button data-action="notice-open" data-id="' + n.id + '" class="flex items-center gap-1 rounded-lg bg-brand font-bold text-white hover:bg-brand-hover ' + h + '">화분 보기' + icon('chevron', 13) + '</button>'
     );
   }
-  GL.noticeActions = noticeActions;
 
   function notice(n) {
     return (
@@ -49,35 +48,6 @@
       '</div></article>'
     );
   }
-
-  /* ---------- 위쪽 알림 버튼을 누르면 뜨는 작은 창 (모달이 아니라 화면을 가리지 않아요) ---------- */
-  GL.noticePopoverHtml = function () {
-    var loaded = GL.isLoaded(['notices']);
-    var unread = GL.store.notices.filter(function (n) { return n.unread; });
-    var body;
-    if (!loaded) {
-      body = '<div class="space-y-3 p-4">' + [1, 2, 3].map(function () { return ui.Skeleton('h-16 w-full rounded-xl'); }).join('') + '</div>';
-    } else if (!unread.length) {
-      body = '<div class="px-5 py-10 text-center"><span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand-tint text-brand-ink">' + icon('check', 20) + '</span>' +
-        '<p class="mt-3 text-[15px] font-bold text-[#334039]">읽지 않은 알림이 없어요</p><p class="mt-1 text-[13px] text-[#6b7570]">새 소식이 오면 여기에 먼저 보여 드릴게요.</p></div>';
-    } else {
-      body = '<ul class="max-h-[min(60vh,440px)] divide-y divide-[#eef0ed] overflow-y-auto">' + unread.map(function (n) {
-        return (
-          '<li class="flex gap-3 px-4 py-3.5">' + ui.ToneBadge(n.tone) +
-          '<div class="min-w-0 flex-1"><div class="flex items-center gap-2"><span class="truncate text-[13px] font-bold text-[#4b5751]">' + esc(n.pot) + '</span><span class="ml-auto shrink-0 text-xs text-[#6b7570]">' + esc(n.time) + '</span></div>' +
-          '<p class="mt-0.5 text-[15px] font-bold leading-6 text-[#1d2924]">' + esc(n.title) + '</p>' +
-          '<div class="mt-2 flex justify-end gap-2">' + noticeActions(n, true) + '</div></div></li>'
-        );
-      }).join('') + '</ul>';
-    }
-    return (
-      '<div id="notice-pop" role="dialog" aria-label="읽지 않은 알림" class="pop-in w-[min(400px,calc(100vw-24px))] overflow-hidden rounded-2xl border border-[#e3e7e2] bg-white shadow-[0_18px_50px_rgba(23,33,29,0.18)]">' +
-      '<div class="flex items-center justify-between border-b border-[#eef0ed] px-4 py-3"><p class="text-base font-bold text-[#1d2924]">읽지 않은 알림 <span class="text-brand">' + (loaded ? unread.length : '') + '</span></p>' +
-      (unread.length ? '<button data-action="notice-all-read" class="text-[13px] font-bold text-brand-ink hover:underline">모두 읽음</button>' : '') + '</div>' +
-      body +
-      '<a href="#/notifications" class="flex h-12 items-center justify-center gap-1 border-t border-[#eef0ed] text-sm font-bold text-[#3f4b45] hover:bg-[#fafbf9]">알림함 전체 보기' + icon('chevron', 14) + '</a></div>'
-    );
-  };
 
   /* 오늘·어제·이번 주 묶음: 회색 틀 하나 안에 흰 카드 하나, 알림은 줄로 나눠요 */
   function groupBox(label, inner) {
@@ -113,7 +83,7 @@
   }
 
   /* 지난 7일 요약: 종류별 막대 + 화분별 횟수 */
-  var WEEK_TONES = [['건조', 'dry', '#e07a4f'], ['과습', 'wet', '#4a7fc1'], ['오프라인', 'offline', '#6a5a9c']];
+  var WEEK_TONES = [['건조', 'dry', '#e07a4f'], ['과습', 'wet', '#4a7fc1'], ['오프라인', 'offline', '#5b6560']];
   var POT_TINTS = ['bg-brand-tint text-brand-ink', 'bg-[#f1e9dc] text-[#8a672e]', 'bg-[#f6e4de] text-[#a0553f]', 'bg-[#e3ebf5] text-[#446b93]'];
 
   function weeklyCard(loading) {
@@ -193,7 +163,6 @@
     var n = byId(el.dataset.id);
     if (!n) return;
     n.unread = false;
-    GL.popover.close();
     GL.renderChrome();
     GL.openPotByName(n.pot);
   });
