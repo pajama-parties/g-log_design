@@ -109,7 +109,7 @@
   };
 
   /* 화분 상세의 측정 이력 그래프.
-     pot: { name, status, value, hourly } / opts: { period, lower, upper } */
+     pot: { name, status, value, hourly } / opts: { period, lower, upper, heightCls } */
   chart.history = function (pot, opts) {
     var period = opts.period;
     var lower = opts.lower == null ? 35 : opts.lower;
@@ -117,7 +117,7 @@
 
     if (pot.status === '수집 대기') {
       return (
-        '<div class="flex h-[270px] flex-col items-center justify-center rounded-xl bg-[#fafbf9] text-center">' +
+        '<div class="flex ' + (opts.heightCls || 'h-[270px]') + ' flex-col items-center justify-center rounded-xl bg-[#fafbf9] text-center">' +
         '<span class="h-5 w-5 animate-spin rounded-full border-2 border-[#bcc5bf] border-t-brand"></span>' +
         '<p class="mt-3 text-sm font-semibold text-[#5d6962]">첫 측정값을 기다리고 있어요.</p></div>'
       );
@@ -127,7 +127,7 @@
     var fallback = [52, 55, 51, 57, 54, 58, pot.value == null ? 50 : pot.value];
     return lineChart({
       id: 'history', data: period === '24시간' ? (pot.hourly || []) : (pot.weekly || fallback), range: [lower, upper],
-      faded: pot.status === '오프라인', heightCls: 'h-[260px] 2xl:h-[300px]', ariaLabel: pot.name + ' 측정 이력',
+      faded: pot.status === '오프라인', heightCls: opts.heightCls || 'h-[260px] 2xl:h-[300px]', ariaLabel: pot.name + ' 측정 이력',
       xLabels: period === '24시간' ? ['24시간 전', '18시간 전', '12시간 전', '6시간 전', '지금'] : ['7일 전', '5일 전', '3일 전', '어제', '오늘']
     });
   };

@@ -100,6 +100,7 @@
   }
 }
 
+/* TODO: 미사용 스타일 - 다음 빌드 시 삭제 */
 .login-orb {
   position: absolute;
   border-radius: 999px;
@@ -768,3 +769,12 @@
     padding-top: 20px;
   }
 }
+
+/* 화분 상세: 수분 변화 그래프가 카드의 남는 높이를 채워요 (왼쪽 현재 토양 수분 카드와 세로 크기를 맞춰요) */
+.detail-chart-fill { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 340px; }
+.detail-chart-fill > div { flex: 1 1 auto; grid-template-rows: minmax(0, 1fr) auto; }
+@media (min-width: 64rem) { .detail-chart-fill { min-height: 420px; } }
+@media (min-width: 96rem) { .detail-chart-fill { min-height: 440px; } }
+
+/* 계정: 커뮤니티 활동 모달 목록 (모달 안에서만 스크롤돼요) */
+.activity-list { min-height: 0; }

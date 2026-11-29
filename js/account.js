@@ -67,8 +67,8 @@
       var liked = posts.filter(function (p) { return p.liked; }).length;
 
       var tint = 'bg-brand-tint text-brand-ink';
-      var activity = function (ic, label, n) {
-        return { icon: ic, tint: tint, label: label, labelCls: 'text-sm font-semibold text-[#334039]', value: n, valueCls: 'text-base font-bold text-[#1d2924]', action: 'acc-community', chevron: true, pad: 'py-3' };
+      var activity = function (kind, ic, label, n) {
+        return { icon: ic, tint: tint, label: label, labelCls: 'text-sm font-semibold text-[#334039]', value: n, valueCls: 'text-base font-bold text-[#1d2924]', action: 'acc-activity', data: { kind: kind }, chevron: true, pad: 'py-3' };
       };
 
       var info = ui.Card({
@@ -77,7 +77,7 @@
           ui.List({ cls: 'mt-3', rows: [{ label: '연결일', value: esc(u.connectedAt || '-') }, { label: '등록한 식물', value: (u.potCount || 0) + '개' }] }) +
           '<div class="mt-5 flex items-center justify-between border-t border-[#eceeeb] pt-5"><p class="text-sm font-bold text-[#59655f]">커뮤니티 활동</p>' +
           '<button data-action="acc-community" class="flex items-center gap-1 text-sm font-bold text-brand-ink">커뮤니티' + icon('chevron', 14) + '</button></div>' +
-          ui.List({ cls: 'mt-2', rows: [activity('pencil', '내가 쓴 글', myPosts), activity('comment', '내 댓글', myComments), activity('heart', '공감한 글', liked)] })
+          ui.List({ cls: 'mt-2', rows: [activity('posts', 'pencil', '내가 쓴 글', myPosts), activity('comments', 'comment', '내 댓글', myComments), activity('liked', 'heart', '공감한 글', liked)] })
       });
 
       var kakaoLabel = 'text-sm font-semibold text-[#334039]';
@@ -128,38 +128,6 @@
     }
   };
 
-  /* ---------- 계정 패널: 사이드바(모바일은 위쪽)의 계정 버튼을 누르면 화면 이동 없이 떠요 ---------- */
-  var PANEL_SETTINGS = [
-    { key: 'dry', label: '건조 경보' },
-    { key: 'wet', label: '과습 경보' },
-    { key: 'offline', label: '센서 연결 끊김' },
-    { key: 'advice', label: '새 조언' },
-    { key: 'kakaoConsent', label: '카카오톡 메시지 받기' }
-  ];
-  GL.accountPanelHtml = function () {
-    var u = GL.store.user;
-    var head = u
-      ? '<div class="flex items-center gap-3">' + ui.Avatar({ name: u.name, size: 'lg' }) +
-        '<div class="min-w-0 flex-1"><p class="truncate text-base font-bold text-[#1d2924]">' + esc(u.name) + '</p><p class="truncate text-[13px] text-[#5f6964]">' + esc(u.email) + '</p></div>' +
-        '<span class="shrink-0 rounded-full bg-brand-tint px-2.5 py-1 text-xs font-bold text-brand-ink">' + esc(u.role) + '</span></div>' +
-        '<div class="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-[#f6f8f5] p-3 text-center">' +
-        [['내 화분', u.potCount + '개'], ['연결 센서', u.sensorOnline + '/' + u.sensorTotal], ['기록 기간', u.recordedDays + '일']].map(function (r) {
-          return '<div><p class="text-xs text-[#5f6964]">' + r[0] + '</p><p class="mt-0.5 text-[15px] font-bold text-[#1d2924]">' + r[1] + '</p></div>';
-        }).join('') + '</div>'
-      : '<div class="flex items-center gap-3">' + ui.Skeleton('h-10 w-10 rounded-full') + '<div class="flex-1">' + ui.Skeleton('h-4 w-24') + ui.Skeleton('mt-2 h-3 w-36') + '</div></div>' + ui.Skeleton('mt-4 h-16 w-full rounded-xl');
-    return (
-      '<div id="account-pop" role="dialog" aria-label="계정 설정" class="pop-in w-[min(360px,calc(100vw-24px))] overflow-hidden rounded-2xl border border-[#e3e7e2] bg-white shadow-[0_18px_50px_rgba(23,33,29,0.18)]">' +
-      '<div class="p-4">' + head + '</div>' +
-      '<div class="border-t border-[#eef0ed] px-4 py-3"><p class="text-[13px] font-bold text-[#5f6964]">알림 받기</p><ul class="mt-1">' +
-      PANEL_SETTINGS.map(function (r) {
-        return '<li class="flex items-center justify-between gap-3 py-2"><span class="text-[15px] text-[#334039]">' + r.label + '</span>' + ui.Toggle({ label: r.label, checked: GL.settings[r.key], action: 'acc-setting', key: r.key }) + '</li>';
-      }).join('') + '</ul></div>' +
-      '<div class="grid grid-cols-2 gap-2 border-t border-[#eef0ed] p-3">' +
-      '<a href="#/account" class="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[#f0f2ef] text-sm font-bold text-[#334039] hover:bg-[#e8ebe7]">' + icon('settings', 16) + '계정 관리</a>' +
-      '<button data-action="logout" class="flex h-11 items-center justify-center gap-1.5 rounded-xl text-sm font-bold text-[#a84832] hover:bg-[#fff6f3]">' + icon('logout', 16) + '로그아웃</button></div></div>'
-    );
-  };
-
   GL.on('acc-edit', function () { state.draft = GL.store.user.name; state.editing = true; GL.refresh(); });
   GL.on('acc-cancel', function () { state.editing = false; GL.refresh(); });
   GL.onInput('acc-draft', function (el) { state.draft = el.value; });
@@ -192,5 +160,57 @@
   GL.on('acc-delete', function () { GL.logout(); });
   GL.on('acc-logout', function () { GL.logout(); });
   GL.on('acc-community', function () { GL.go('/community'); });
+  /* ---------- 커뮤니티 활동 모달: 내가 쓴 글 · 내 댓글 · 공감한 글 ---------- */
+  var ACTIVITY = {
+    posts: { title: '내가 쓴 글', empty: '아직 쓴 글이 없어요.' },
+    comments: { title: '내 댓글', empty: '아직 단 댓글이 없어요.' },
+    liked: { title: '공감한 글', empty: '아직 공감한 글이 없어요.' }
+  };
+
+  function activityItems(kind) {
+    var posts = GL.store.posts;
+    if (kind === 'comments') {
+      var out = [];
+      posts.forEach(function (p) {
+        (p.comments || []).forEach(function (c) { if (c.mine) out.push({ post: p, comment: c }); });
+      });
+      return out.sort(function (a, b) { return b.comment.at - a.comment.at; });
+    }
+    return posts.filter(function (p) { return kind === 'posts' ? p.mine : p.liked; }).map(function (p) { return { post: p }; });
+  }
+
+  function activityRow(kind, it) {
+    var p = it.post;
+    var meta = kind === 'comments'
+      ? '<p class="mt-1 truncate text-[13px] text-[#6b7570]">' + esc(p.title) + ' · ' + esc(GL.timeAgo(it.comment.at)) + '</p>'
+      : '<p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#6b7570]">' +
+        (kind === 'liked' ? '<span>' + esc(p.author) + '</span>' : '') + '<span>' + esc(GL.timeAgo(p.at)) + '</span>' +
+        '<span class="flex items-center gap-1">' + icon('heart', 13) + p.likes + '</span>' +
+        '<span class="flex items-center gap-1">' + icon('comment', 13) + (p.comments || []).length + '</span></p>';
+    var main = kind === 'comments'
+      ? '<p class="text-[15px] font-semibold leading-6 text-[#2f3b35]">' + esc(it.comment.text) + '</p>'
+      : '<div class="flex items-center gap-2">' + ui.Tag({ label: p.category, tone: p.category }) + '<p class="min-w-0 flex-1 truncate text-[15px] font-bold text-[#1d2924]">' + esc(p.title) + '</p></div>';
+    return '<li><button data-action="acc-activity-open" data-id="' + esc(p.id) + '" class="flex w-full items-center gap-3 rounded-xl p-3.5 text-left hover:bg-[#f5f7f4]">' +
+      '<div class="min-w-0 flex-1">' + main + meta + '</div><span class="shrink-0 text-[#b0b7b3]">' + icon('chevron', 15) + '</span></button></li>';
+  }
+
+  function activityModalHtml(kind) {
+    var conf = ACTIVITY[kind];
+    var items = activityItems(kind);
+    return ui.ModalShell({
+      labelledby: 'acc-activity-title',
+      body:
+        '<div class="flex max-h-[92vh] w-full max-w-[560px] flex-col rounded-[24px] bg-white p-6 shadow-[0_28px_80px_rgba(23,33,29,0.22)] sm:p-7">' +
+        '<div class="flex items-start justify-between gap-4"><div><p class="text-[13px] font-semibold text-[#5f6964]">커뮤니티 활동</p>' +
+        '<h2 id="acc-activity-title" class="mt-1 text-xl font-bold text-[#1d2924]">' + conf.title + ' <span class="text-brand">' + items.length + '</span></h2></div>' + ui.ModalClose() + '</div>' +
+        (items.length
+          ? '<ul class="advice-scroll activity-list mt-4 flex-1 divide-y divide-[#eceeeb] overflow-y-auto">' + items.map(function (it) { return activityRow(kind, it); }).join('') + '</ul>'
+          : '<p class="mt-6 rounded-xl bg-[#f5f7f4] px-4 py-8 text-center text-sm font-semibold text-[#5f6964]">' + conf.empty + '</p>') +
+        '</div>'
+    });
+  }
+
+  GL.on('acc-activity', function (el) { GL.modal.open(activityModalHtml(el.dataset.kind)); });
+  GL.on('acc-activity-open', function (el) { GL.modal.close(); GL.go('/community/' + encodeURIComponent(el.dataset.id)); });
   GL.on('acc-soon', function () { GL.toast('이 기능은 아직 준비 중이에요.'); });
 })();

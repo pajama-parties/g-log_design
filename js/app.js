@@ -104,7 +104,6 @@
 
   function sidebarHtml() {
     var active = GL.route ? GL.route.nav : '';
-    var accOpen = GL.popover.kind === 'account';
     var badges = { '알림함': unreadCount() };
     if (GL.sidebar.collapsed) {
       return (
@@ -112,7 +111,7 @@
         '<a href="#/" class="flex h-14 items-center" aria-label="g-log 대시보드">' + ui.Logo({ mark: true, size: 'md' }) + '</a>' + sidebarToggleBtn(true) + '</div>' +
         '<div class="mt-4 border-t border-[#e8ebe7] pt-4">' + ui.NavMenu({ items: MENU, active: active, variant: 'side', collapsed: true, badges: badges }) + '</div>' +
         '<div class="mt-auto flex flex-col items-center gap-1 border-t border-[#e8ebe7] pt-4">' +
-        '<button data-action="account-open" data-pop-trigger aria-haspopup="dialog" aria-expanded="' + accOpen + '" aria-label="계정" title="계정" class="flex h-12 w-12 items-center justify-center rounded-xl transition ' + (accOpen || active === '계정' ? 'bg-brand-tint' : 'hover:bg-[#f0f3ef]') + '">' + userChip(true) + '</button>' +
+        '<button data-action="account-open" aria-label="계정" title="계정" class="flex h-12 w-12 items-center justify-center rounded-xl transition ' + (active === '계정' ? 'bg-brand-tint' : 'hover:bg-[#f0f3ef]') + '">' + userChip(true) + '</button>' +
         '<button data-action="logout" aria-label="로그아웃" title="로그아웃" class="flex h-10 w-10 items-center justify-center rounded-xl text-[#5f6964] hover:bg-[#f0f3ef]">' + icon('logout', 18) + '</button></div>'
       );
     }
@@ -121,7 +120,7 @@
       '<p class="mt-6 px-3.5 text-xs font-bold tracking-wide text-[#7a847f]">메뉴</p>' +
       '<div class="mt-2">' + ui.NavMenu({ items: MENU, active: active, variant: 'side', badges: badges }) + '</div>' +
       '<div class="mt-auto border-t border-[#e8ebe7] pt-4">' +
-      '<button data-action="account-open" data-pop-trigger aria-haspopup="dialog" aria-expanded="' + accOpen + '" class="flex w-full items-center gap-3 rounded-xl p-2 transition ' + (accOpen || active === '계정' ? 'bg-brand-tint' : 'hover:bg-[#f0f3ef]') + '">' +
+      '<button data-action="account-open" class="flex w-full items-center gap-3 rounded-xl p-2 transition ' + (active === '계정' ? 'bg-brand-tint' : 'hover:bg-[#f0f3ef]') + '">' +
       userChip(false) + '<span class="text-[#7a847f]">' + icon('settings', 18) + '</span></button>' +
       '<button data-action="logout" class="mt-1 flex h-10 w-full items-center gap-3 rounded-xl px-3.5 text-sm font-semibold text-[#5f6964] hover:bg-[#f0f3ef]">' + icon('logout', 18) + '로그아웃</button></div>'
     );
@@ -139,7 +138,7 @@
       GL.finderButtonHtml() +
       '<button data-action="announce-pop" data-pop-trigger aria-haspopup="dialog" aria-expanded="' + annOpen + '" aria-label="공지사항' + (annNew ? ' (새 공지 ' + annNew + '개)' : '') + '" title="공지사항" class="' + btn + (annOpen ? 'bg-brand text-white' : 'bg-[#f0f2ef] text-[#46524c] hover:bg-[#e7ebe6]') + '">' + icon('megaphone', 19) +
       (annNew ? '<span class="ann-dot" aria-hidden="true"></span>' : '') + '</button>' +
-      '<button data-action="account-open" data-pop-trigger aria-haspopup="dialog" aria-label="계정" class="flex lg:hidden">' + userChip(true) + '</button>' +
+      '<button data-action="account-open" aria-label="계정" class="flex lg:hidden">' + userChip(true) + '</button>' +
       '</div></header>'
     );
   }
@@ -148,7 +147,7 @@
     return ui.NavMenu({ items: MENU, active: GL.route ? GL.route.nav : '', variant: 'bottom', badges: { '알림함': unreadCount() } });
   }
 
-  /* ---------- 팝오버: 공지사항(위쪽 확성기 버튼) · 계정(계정 버튼) ----------
+  /* ---------- 팝오버: 공지사항(위쪽 확성기 버튼) ----------
      내 화분 알림은 팝오버로 띄우지 않고 알림함(#/notifications)에서만 봐요.
      모달이 아니라서 뒤 화면을 가리거나 막지 않아요. 바깥을 누르거나 Esc를 누르면 닫혀요. */
   GL.popover = {
@@ -156,7 +155,6 @@
     open: function (kind) {
       this.kind = kind;
       if (kind === 'announce') GL.onAnnouncementsOpen();
-      if (kind === 'account') GL.load(['user'], GL.renderChrome);
       GL.renderChrome();
     },
     toggle: function (kind) { if (this.kind === kind) this.close(); else this.open(kind); },
@@ -165,12 +163,10 @@
   function popoverHtml() {
     var k = GL.popover.kind;
     if (k === 'announce') return '<div class="fixed right-3 top-[68px] z-50 sm:right-7 lg:right-10 lg:top-[76px]">' + GL.announcementPopoverHtml() + '</div>';
-    // 사이드바를 접었으면 계정 버튼을 가리지 않게 사이드바 오른쪽 옆에 띄워요
-    if (k === 'account') return '<div class="' + (GL.sidebar.collapsed ? 'fixed right-3 top-[68px] z-50 lg:bottom-4 lg:left-[92px] lg:right-auto lg:top-auto' : 'fixed right-3 top-[68px] z-50 lg:bottom-[92px] lg:left-4 lg:right-auto lg:top-auto') + '">' + GL.accountPanelHtml() + '</div>';
     return '';
   }
   GL.on('announce-pop', function () { GL.popover.toggle('announce'); });
-  GL.on('account-open', function () { GL.popover.toggle('account'); });
+  GL.on('account-open', function () { GL.popover.close(); GL.go('/account'); }); // 계정 버튼은 바로 계정 관리 화면으로 가요
   document.addEventListener('click', function (e) {
     if (!GL.popover.kind) return;
     var root = $('popover-root');
