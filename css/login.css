@@ -1,0 +1,312 @@
+/* ============================================================
+   로그인 화면 (랜딩 포함) · js/login.js가 #login 안을 채워요.
+   첫 화면은 잎사귀 사진과 로그인 버튼, 아래로 내리면 서비스 소개 구역과 '지금 시작하세요'가 이어져요.
+   서비스 화면(Tailwind, css/style.css)과 섞이지 않도록 모든 규칙을 #login 안으로 묶었어요.
+   ============================================================ */
+#login {
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --fill: rgba(118, 118, 128, .12);
+  --fill-2: rgba(118, 118, 128, .2);
+  --sep: #e5e5ea;
+  --label: #1d1d1f;
+  --label-2: #424245;
+  --label-3: #6e6e73;
+  --label-4: #737378;
+  --brand: #56a881;
+  --brand-ink: #1e4d38;
+  --brand-text: #2e6e51;
+  --brand-tint: #e8f6ee;
+  --pastel: #cfeedd;
+  --pastel-hover: #bce6cf;
+  --wet: #0071e3;
+  --wet-text: #0066cc;
+  --orange: #ff9f0a;
+  --orange-text: #b25000;
+  --r-lg: 18px;
+  --r-md: 12px;
+  --shadow-pop: 0 10px 40px rgba(0, 0, 0, .16), 0 0 0 .5px rgba(0, 0, 0, .08);
+  --ease: cubic-bezier(.25, .1, .25, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.47;
+  letter-spacing: -0.01em;
+  color: var(--label);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+#login *, #login *::before, #login *::after { box-sizing: border-box; }
+#login h1, #login h2 { font-weight: 700; }
+#login button { cursor: pointer; }
+#login button:disabled { cursor: default; }
+#login svg { display: block; }
+#login :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+#login ::selection { background: rgba(86, 168, 129, .2); }
+#login strong { font-variant-numeric: tabular-nums; }
+
+/* 로그인 화면은 혼자 세로로 스크롤해요. 첫 화면(.login-hero)은 창 높이에 꽉 차고, 그 아래에 소개가 이어져요 */
+#login.login { height: 100vh; height: 100dvh; overflow-y: auto; scroll-behavior: smooth; background: var(--card); scroll-snap-type: y mandatory; }
+#login .login-hero, #login .landing-sec, #login .landing-cta { min-height: 100vh; min-height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; }
+#login .landing-sec { display: flex; align-items: center; padding: 96px 32px; background: var(--card); }
+#login .landing-sec > .landing-inner { width: 100%; }
+#login .landing-sec.alt { background: var(--bg); }
+
+/* 오른쪽 가운데의 구역 표시 점: 지금 보는 구역이 길쭉하게 표시되고, 누르면 그 구역으로 넘어가요 */
+#login .login-dots { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 5; display: grid; gap: 10px; }
+#login .login-dots button { width: 8px; height: 8px; padding: 0; border-radius: 4px; background: rgba(0, 0, 0, .18); transition: height .25s var(--ease-out), background .2s; }
+#login .login-dots button[aria-current="true"] { height: 22px; background: var(--brand-text); }
+#login .login-dots button:hover { background: rgba(0, 0, 0, .35); }
+#login .login-dots.on-dark button { background: rgba(255, 255, 255, .4); }
+#login .login-dots.on-dark button[aria-current="true"] { background: #fff; }
+
+/* 첫 화면: 왼쪽 사진, 오른쪽 로그인 */
+#login .login-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(460px, .85fr); }
+#login .login-art { background: #1f4d2c url(../img/login-leaves.jpg) 50% 50% / cover no-repeat; }
+#login .login-panel { position: relative; background: var(--card); padding: 48px 64px; display: flex; align-items: center; justify-content: center; }
+#login .login-box { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 20px; }
+#login .login-logo { display: block; height: 40px; width: auto; align-self: flex-start; margin-bottom: 2px; }
+#login .login-copy h1 { font-size: 34px; line-height: 1.2; letter-spacing: -0.035em; }
+
+/* 카카오 버튼과 이메일 로그인 버튼 */
+#login .kakao-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 50px; padding: 0 22px; background: #fee500; color: rgba(0, 0, 0, .85);
+  border-radius: 12px; font-size: 16px; font-weight: 600; transition: filter .2s var(--ease);
+}
+#login .kakao-btn svg { width: 20px; height: 20px; }
+#login .kakao-btn:hover { filter: brightness(.97); }
+#login .kakao-btn:disabled { opacity: .7; }
+#login .email-open { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 50px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #d2d2d7; font-size: 16px; font-weight: 600; color: var(--label); transition: background .15s, box-shadow .15s; }
+#login .email-open:hover { background: var(--bg); box-shadow: inset 0 0 0 1px #b8b8be; }
+#login .email-open svg { width: 18px; height: 18px; color: var(--label-2); }
+#login .login-panel .kakao-btn { width: 100%; }
+#login .login-panel .kakao-btn + .email-open { margin-top: -10px; }
+
+/* 첫 화면 아래 가운데의 넘김 표시: '서비스 둘러보기'와 겹친 V 두 개.
+   PC에서는 사진 위라 흰색, 좁은 화면에서는 흰 바탕 위라 초록색 */
+#login .scroll-cue { position: absolute; z-index: 3; left: 50%; bottom: 22px; transform: translateX(-50%); display: grid; justify-items: center; gap: 2px; padding: 6px 10px; color: #fff; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .4)); transition: opacity .2s; }
+#login .scroll-cue:hover { opacity: .85; }
+#login .cue-label { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+#login .cue-arrows { display: grid; justify-items: center; line-height: 0; }
+#login .cue-arrows span { display: block; line-height: 0; }
+#login .cue-arrows span + span { margin-top: -11px; }
+#login .cue-arrows svg { width: 20px; height: 20px; animation: loginCue 2.4s ease-in-out infinite; }
+#login .cue-arrows span + span svg { animation-delay: .4s; }
+@keyframes loginCue { 0%, 100% { opacity: .35; transform: translateY(0); } 50% { opacity: 1; transform: translateY(2px); } }
+
+/* '이런 적 있으셨나요?' 구역 */
+#login .landing-sec.pain { background: linear-gradient(180deg, #fff 0%, #f3faf6 100%); }
+#login .pain-inner { width: 100%; max-width: 1080px; margin: 0 auto; display: grid; justify-items: center; gap: 36px; text-align: center; }
+#login .pain-inner h2 { font-size: 40px; letter-spacing: -0.04em; }
+#login .pain-list { list-style: none; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; text-align: left; }
+#login .pain-list li { display: grid; align-content: start; gap: 10px; padding: 22px 20px; border-radius: 22px; background: #fff; box-shadow: 0 16px 40px rgba(30, 77, 56, .08), 0 0 0 1px rgba(0, 0, 0, .04); }
+#login .pain-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-tint); color: var(--brand-text); }
+#login .pain-ico svg { width: 20px; height: 20px; }
+#login .pain-list b { font-size: 17px; line-height: 1.35; letter-spacing: -0.02em; }
+#login .pain-list p { font-size: 14px; line-height: 1.6; color: var(--label-2); }
+#login .pain-answer { font-size: 18px; color: var(--label-2); }
+#login .pain-answer b { color: var(--brand-text); }
+
+/* 소개 구역: 글과 예시 화면을 좌우로 */
+#login .landing-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+#login .landing-inner.reverse .landing-text { order: 2; }
+#login .landing-kicker { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brand-text); background: var(--brand-tint); border-radius: 980px; padding: 4px 10px; }
+#login .landing-text h2 { margin-top: 14px; font-size: 34px; line-height: 1.22; letter-spacing: -0.035em; }
+#login .landing-visual { position: relative; display: grid; gap: 10px; }
+#login #landingGraph .landing-visual { padding-bottom: 40px; }
+
+/* 센서 그래프 예시 카드 */
+#login .la-card { display: grid; gap: 14px; padding: 22px 24px; border-radius: 26px; background: #fff; box-shadow: 0 24px 60px rgba(30, 77, 56, .14), 0 0 0 1px rgba(0, 0, 0, .04); }
+#login .la-top { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--label-3); }
+#login .la-top .chip { font-weight: 600; }
+#login .la-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+#login .la-head b { font-size: 24px; line-height: 1.2; letter-spacing: -0.03em; }
+#login .la-head strong { font-size: 54px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+#login .la-head small { font-size: 20px; color: var(--label-3); }
+#login .la-plot { position: relative; height: 150px; }
+#login .la-cap { margin-top: -6px; font-size: 11px; color: var(--label-3); }
+#login .la-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#login .la-stats div { display: grid; padding: 8px 10px; border-radius: 12px; background: var(--bg); }
+#login .la-stats span { font-size: 11px; color: var(--label-3); }
+#login .la-stats b { font-size: 14px; }
+#login .s-ok { color: var(--brand-text); }
+#login .s-dry { color: var(--orange-text); }
+#login .s-wet { color: var(--wet-text); }
+
+/* 상태 카드 둘레에 띄운 다른 식물 값과 경보 알림 */
+#login .lf-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: #fff; box-shadow: 0 14px 34px rgba(30, 77, 56, .16), 0 0 0 1px rgba(0, 0, 0, .04); font-size: 12px; }
+#login .lf-card div { display: grid; gap: 1px; }
+#login .lf-card div span { color: var(--label-3); }
+#login .lf-plant b { font-size: 20px; letter-spacing: -0.03em; line-height: 1.1; }
+#login .lf-plant i { font-style: normal; font-weight: 600; margin-left: 4px; }
+#login .lf-a { right: -40px; top: -34px; }
+#login .lf-b { right: -44px; bottom: -34px; }
+#login .lf-alert { left: -40px; bottom: -40px; width: min(340px, 70%); justify-content: flex-start; }
+#login .lf-alert b { font-size: 13px; }
+#login .lf-bell { width: 30px; height: 30px; border-radius: 50%; background: #fff3e0; color: var(--orange-text); display: grid; place-items: center; flex: none; }
+#login .lf-bell svg { width: 16px; height: 16px; }
+#login .plant-av { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+#login .plant-av svg { width: 15px; height: 15px; }
+#login .av-green { background: #e3f3ea; color: #2e6e51; }
+#login .av-peach { background: #f8e6de; color: #8a4630; }
+
+/* 커뮤니티 예시 글과 댓글 */
+#login .lc-post { display: grid; gap: 10px; padding: 22px 24px; border-radius: 26px; background: #fff; box-shadow: 0 24px 60px rgba(30, 77, 56, .1), 0 0 0 1px rgba(0, 0, 0, .04); }
+#login .post-head { display: flex; align-items: center; gap: 10px; }
+#login .p-avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; background: var(--brand-tint); color: var(--brand-text); box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .06); }
+#login .p-who { min-width: 0; }
+#login .p-who b { display: block; font-size: 14px; font-weight: 600; }
+#login .p-who span { display: block; font-size: 12px; color: var(--label-3); }
+#login .cat { margin-left: auto; flex: none; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 980px; color: var(--brand-text); background: var(--brand-tint); }
+#login .lc-title { font-size: 17px; letter-spacing: -0.02em; }
+#login .lc-body { font-size: 14px; line-height: 1.6; color: var(--label-2); }
+#login .lc-chart { display: grid; gap: 6px; padding: 12px 14px 10px; border-radius: var(--r-lg); background: var(--bg); }
+#login .pc-plot { position: relative; display: block; height: 92px; }
+#login .pc-cap { font-size: 12px; color: var(--label-3); }
+#login .post-foot { display: flex; gap: 4px; margin-left: -8px; }
+#login .react { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 980px; font-size: 13px; color: var(--label-3); font-variant-numeric: tabular-nums; }
+#login .react svg { width: 17px; height: 17px; }
+#login .lc-comments { display: grid; gap: 10px; margin: -6px 0 0 40px; }
+#login .lc-comment { display: flex; align-items: flex-start; gap: 10px; }
+#login .lc-comment .p-avatar { width: 30px; height: 30px; font-size: 12px; }
+#login .lc-bubble { padding: 10px 14px; border-radius: 4px 16px 16px 16px; background: #fff; box-shadow: 0 10px 28px rgba(30, 77, 56, .1), 0 0 0 1px rgba(0, 0, 0, .04); }
+#login .lc-bubble b { font-size: 13px; }
+#login .lc-bubble small { font-size: 11px; font-weight: 400; color: var(--label-3); margin-left: 4px; }
+#login .lc-bubble p { margin-top: 3px; font-size: 13px; line-height: 1.55; color: var(--label-2); }
+
+/* 예시 그래프 (js/login.js의 drawPlot) */
+#login .chart-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#login .chart-band { fill: rgba(86, 168, 129, .07); }
+#login .chart-limit { stroke: rgba(86, 168, 129, .55); stroke-width: 1; stroke-dasharray: 2 4; }
+#login .chart-line { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#login .chart-water { stroke: var(--label-4); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: .7; }
+#login .chart-mark { fill: #fff; stroke: var(--brand); stroke-width: 1.6; }
+#login .chart-mark.out { stroke: var(--orange); }
+#login .chart-grid line { stroke: var(--sep); stroke-width: 1; }
+#login .chart-dot { position: absolute; z-index: 3; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(0, 0, 0, .25); transform: translate(-50%, -50%); pointer-events: none; }
+#login .chart-dot.out { background: var(--orange); }
+#login .pc-plot .chart-dot { width: 9px; height: 9px; box-shadow: 0 0 0 2px #fff; }
+#login .y-label { position: absolute; left: 0; transform: translateY(-50%); font-size: 11px; color: var(--label-4); font-variant-numeric: tabular-nums; }
+#login .x-label { position: absolute; bottom: 2px; transform: translateX(-50%); font-size: 11px; color: var(--label-4); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#login .x-label.first { transform: none; }
+#login .x-label.last { transform: translateX(-100%); }
+
+/* 맨 아래 '지금 시작하세요': 잎사귀 사진을 어둡게 깔고 그 위에 제목과 로그인 버튼 */
+#login .landing-cta { position: relative; padding: 64px 32px; display: grid; place-items: center; align-content: center; text-align: center; color: #fff;
+  background: linear-gradient(180deg, rgba(12, 40, 24, .78), rgba(12, 40, 24, .88)), #1f4d2c url(../img/login-leaves.jpg) 50% 50% / cover no-repeat; }
+#login .cta-inner { display: grid; justify-items: center; gap: 22px; width: min(720px, 100%); }
+#login .landing-kicker.on-dark { background: rgba(255, 255, 255, .14); color: #d7f2e3; }
+#login .landing-cta h2 { font-size: 44px; line-height: 1.18; letter-spacing: -0.04em; color: #fff; }
+#login .cta-buttons { display: grid; gap: 10px; width: min(400px, 100%); }
+#login .cta-buttons .kakao-btn { width: 100%; }
+#login .cta-buttons .email-open { background: #fff; color: var(--label); box-shadow: none; }
+#login .cta-buttons .email-open:hover { background: #f2f2f4; box-shadow: none; }
+
+/* ---------- 이메일 로그인·회원가입·아이디/비밀번호 찾기 창 ---------- */
+#login .modal-layer { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .3); backdrop-filter: blur(6px); display: grid; place-items: center; animation: loginFade .2s var(--ease); }
+#login .modal { position: relative; width: 460px; max-width: calc(100vw - 48px); max-height: calc(100vh - 32px); overflow-y: auto; background: rgba(255, 255, 255, .96); backdrop-filter: blur(40px); border-radius: 20px; padding: 26px 24px 20px; box-shadow: var(--shadow-pop); animation: loginModalIn .4s var(--ease-out); }
+#login .modal h2 { font-size: 19px; padding-right: 36px; }
+#login .modal .lead { margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--label-3); }
+#login .modal-x { position: absolute; top: 16px; right: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--fill); display: grid; place-items: center; color: var(--label-3); }
+#login .modal-x:hover { background: var(--fill-2); }
+#login .modal-x svg { width: 14px; height: 14px; }
+#login .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+#login .pill { display: inline-flex; align-items: center; height: 34px; border-radius: 980px; padding: 0 16px; font-size: 14px; font-weight: 500; background: var(--fill); }
+#login .pill:hover { background: var(--fill-2); }
+#login .btn-dark { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; background: var(--pastel); color: var(--brand-ink); border-radius: 980px; font-size: 14px; font-weight: 600; transition: background .2s; }
+#login .btn-dark:hover { background: var(--pastel-hover); }
+@keyframes loginFade { from { opacity: 0; } }
+@keyframes loginModalIn { from { opacity: 0; transform: scale(.94); } }
+
+#login .form { display: grid; gap: 14px; margin-top: 18px; }
+#login .field { display: grid; gap: 6px; min-width: 0; }
+#login .field > span { font-size: 13px; font-weight: 500; color: var(--label-2); }
+#login .field input { width: 100%; min-width: 0; height: 40px; border: 1px solid #d2d2d7; border-radius: 10px; padding: 0 12px; font-size: 15px; background: #fff; caret-color: var(--brand); transition: border-color .2s, box-shadow .2s; }
+#login .field input::placeholder { color: var(--label-4); }
+#login .field input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(86, 168, 129, .2); }
+#login .field input[aria-invalid="true"] { border-color: #e30000; }
+#login .form-error { font-size: 13px; color: #e30000; }
+#login .login-submit { width: 100%; height: 50px; margin-top: 6px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--brand-text); color: #fff; font-size: 16px; font-weight: 600; transition: background .2s; }
+#login .login-submit:hover:not(:disabled) { background: var(--brand-ink); }
+#login .login-submit:disabled { opacity: .7; }
+#login .text-link { display: inline-flex; align-items: center; font-size: 14px; color: var(--brand-text); }
+#login .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+#login .modal-links { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px; color: var(--label-4); }
+#login .modal-links .text-link { font-size: 13px; color: var(--label-2); }
+#login .modal-switch { font-size: 13px; color: var(--label-3); text-align: center; margin-top: 4px; }
+#login .modal-switch .text-link { font-size: 13px; font-weight: 600; }
+#login .find-result { display: block; padding: 12px 14px; border-radius: var(--r-md); background: var(--brand-tint); font-size: 14px; line-height: 1.5; color: var(--brand-ink); }
+#login .find-result small { display: block; margin-top: 4px; font-size: 12px; color: var(--label-3); }
+#login .check-line { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--label-2); cursor: pointer; }
+#login .check-line input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--brand); flex: none; }
+
+/* ---------- 화면 크기별 ---------- */
+/* 큰 화면(약 1920×1080): 예시 카드와 글자를 함께 키워요 */
+@media (min-width: 1500px) and (min-height: 900px) {
+  #login .login-panel .login-logo { height: 50px; }
+  #login .landing-inner, #login .pain-inner, #login .landing-cta > * { zoom: 1.25; }
+  #login .login-panel { padding: 48px 96px; }
+  #login .login-box { max-width: 480px; gap: 24px; }
+  #login .login-copy h1 { font-size: 44px; }
+  #login .login-panel .kakao-btn { height: 56px; font-size: 17px; }
+}
+/* 높이가 낮은 PC 창 */
+@media (min-width: 1024px) and (min-height: 560px) and (max-height: 820px) {
+  #login .login-panel { padding-top: 28px; padding-bottom: 28px; }
+  #login .login-box { gap: 16px; }
+  #login .landing-sec { padding: 36px 32px; }
+  #login .pain-inner { gap: 24px; }
+  #login .pain-inner h2 { font-size: 32px; }
+  #login .pain-list li { padding: 18px 16px; }
+  #login .landing-cta h2 { font-size: 36px; }
+  #login .cta-inner { gap: 16px; }
+  #login .landing-text h2 { font-size: 30px; }
+  #login .lc-post { padding: 16px 20px; gap: 8px; }
+  #login .lc-comments { gap: 8px; }
+  #login .lc-bubble { padding: 8px 12px; }
+  #login .login-copy h1 { font-size: 30px; }
+}
+/* 좁은 화면: 사진을 위에, 로그인을 아래에 쌓아요 */
+@media (max-width: 1023px) {
+  #login .login-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  #login .landing-inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  #login .landing-inner.reverse .landing-text { order: 0; }
+  #login .landing-sec { padding: 64px 28px; }
+  #login .scroll-cue { bottom: 14px; color: var(--brand-text); filter: none; }
+  #login .pain-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #login .login-art { height: 220px; }
+  #login .login-panel { padding: 36px 32px 48px; }
+}
+/* 휴대폰 */
+@media (max-width: 760px) {
+  #login .modal { width: calc(100vw - 24px); max-width: none; max-height: calc(100dvh - 24px); padding: 22px 18px 18px; }
+  #login .login-art { height: 160px; }
+  #login .login-panel { padding: 28px 20px 40px; }
+  #login .login-box { gap: 18px; }
+  #login .login-copy h1 { font-size: 28px; }
+  /* 한 구역이 화면보다 길 수 있어서, 가까울 때만 끊어 넘겨요 */
+  #login.login { scroll-snap-type: y proximity; }
+  #login .login-dots { display: none; }
+  #login .landing-sec { padding: 48px 20px; }
+  #login .landing-text h2 { font-size: 26px; }
+  #login .pain-inner h2 { font-size: 28px; }
+  #login .pain-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #login .pain-list li { padding: 16px; }
+  #login .pain-answer { font-size: 16px; }
+  #login .la-card, #login .lc-post { padding: 18px; }
+  #login .la-head b { font-size: 20px; }
+  #login .la-head strong { font-size: 44px; }
+  #login .la-plot { height: 120px; }
+  #login .lf-a, #login .lf-b { display: none; }
+  #login .lf-alert { left: 12px; right: 12px; width: auto; bottom: -36px; }
+  #login .lc-comments { margin-left: 16px; }
+  #login .landing-cta { padding: 56px 20px; }
+  #login .landing-cta h2 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #login.login { scroll-behavior: auto; }
+  #login .cue-arrows svg { animation: none; opacity: .9; }
+  #login .modal-layer, #login .modal { animation: none; }
+}

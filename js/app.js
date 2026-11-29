@@ -65,42 +65,7 @@
       location.hash = '#/';
     }
   }
-  GL.on('login-kakao', login);
-  GL.onSubmit('login-email', login);
   GL.on('logout', function () { GL.logout(); });
-
-  /* ---------- 로그인 화면 (5차 디자인 유지, 로고만 브랜드 로고로) ---------- */
-  var LOGIN_INPUT = 'h-14 w-full rounded-xl border border-[#dfe4df] bg-white px-4 text-base text-[#27342e] outline-none placeholder:text-[#a2aaa6] focus:border-brand focus:ring-3 focus:ring-brand/10';
-
-  function loginHtml() {
-    var features = [['시간별 기록', '24시간 수분 변화'], ['상태 알림', '건조·과습 확인'], ['관리 조언', '화분별 맞춤 안내']];
-    return (
-      '<main class="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#edf0ec] p-5 lg:p-10">' +
-      '<div class="login-orb login-orb-one"></div><div class="login-orb login-orb-two"></div>' +
-      '<section class="relative grid w-full max-w-[1280px] overflow-hidden rounded-[34px] border border-white bg-white shadow-[0_30px_90px_rgba(32,56,47,0.12)] lg:min-h-[760px] lg:grid-cols-[1.05fr_0.95fr]">' +
-      '<div class="relative hidden flex-col justify-between overflow-hidden bg-[#263a32] p-12 text-white lg:flex 2xl:p-16">' +
-      '<div class="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10"></div><div class="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-white/[0.035]"></div>' +
-      '<div class="relative"><div class="inline-flex rounded-2xl bg-white px-5 py-3.5 shadow-sm">' + ui.Logo({ size: 'lg' }) + '</div>' +
-      '<p class="mt-16 text-sm font-semibold text-white/55">실내 식물 수분 관리</p>' +
-      '<h1 class="mt-4 text-[42px] font-bold leading-[1.25] tracking-[-0.055em] 2xl:text-[48px]">식물의 변화를<br>놓치지 않도록</h1>' +
-      '<p class="mt-6 max-w-[470px] text-base leading-8 text-white/65">센서가 한 시간마다 토양 수분을 기록하고, 꼭 확인해야 할 순간을 차분하게 알려드려요.</p></div>' +
-      '<div class="relative grid grid-cols-3 gap-3">' + features.map(function (f) {
-        return '<div class="rounded-2xl bg-white/[0.08] p-4"><p class="text-sm font-bold">' + f[0] + '</p><p class="mt-2 text-xs leading-5 text-white/50">' + f[1] + '</p></div>';
-      }).join('') + '</div></div>' +
-      '<div class="flex items-center justify-center p-7 sm:p-12 2xl:p-16"><div class="w-full max-w-[470px]"><div class="lg:hidden">' + ui.Logo({ size: 'lg' }) + '</div>' +
-      '<p class="mt-10 text-sm font-bold text-[#65746c] lg:mt-0">반가워요</p>' +
-      '<h2 class="mt-2 text-[34px] font-bold tracking-[-0.05em] text-[#17211d] 2xl:text-[40px]">g-log에 로그인</h2>' +
-      '<p class="mt-3 text-base leading-7 text-[#737e78]">내 화분의 최신 상태와 관리 일정을 확인하세요.</p>' +
-      '<button data-action="login-kakao" class="mt-9 flex h-15 w-full items-center justify-center gap-3 rounded-2xl bg-[#FEE500] text-base font-bold text-[#191600] transition hover:bg-[#f4dc00] focus:outline-none focus:ring-4 focus:ring-[#fee500]/30">' +
-      '<span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#191600] text-xs font-black text-[#FEE500]">K</span>카카오로 시작하기</button>' +
-      '<div class="my-7 flex items-center gap-4"><span class="h-px flex-1 bg-[#e5e8e4]"></span><span class="text-sm font-medium text-[#89928d]">또는 이메일 주소로 로그인</span><span class="h-px flex-1 bg-[#e5e8e4]"></span></div>' +
-      '<form class="space-y-4" data-submit="login-email">' +
-      '<label class="block"><span class="mb-2 block text-sm font-bold text-[#59655f]">이메일 주소</span><input type="email" required autocomplete="email" placeholder="이메일 주소를 입력하세요" class="' + LOGIN_INPUT + '"></label>' +
-      '<label class="block"><span class="mb-2 block text-sm font-bold text-[#59655f]">비밀번호</span><input type="password" required autocomplete="current-password" placeholder="비밀번호를 입력하세요" class="' + LOGIN_INPUT + '"></label>' +
-      '<button type="submit" class="mt-2 flex h-14 w-full items-center justify-center rounded-xl bg-brand text-base font-bold text-white transition hover:bg-brand-hover focus:outline-none focus:ring-4 focus:ring-brand/15">이메일로 로그인</button></form>' +
-      '<p class="mt-6 text-center text-sm leading-6 text-[#6b7570]">이 화면은 서비스 체험을 위한 샘플 데이터를 보여줍니다.</p></div></div></section></main>'
-    );
-  }
 
   /* ---------- 사이드바 / 위쪽 줄 / 아래쪽 메뉴(모바일) ---------- */
   function unreadCount() {
@@ -276,11 +241,11 @@
       GL.route = null;
       $('app').hidden = true;
       $('login').hidden = false;
-      $('login').innerHTML = loginHtml();
+      GL.loginScreen.mount($('login'), login); // 새 로그인 화면(랜딩 포함): js/login.js
       return;
     }
+    GL.loginScreen.unmount();
     $('login').hidden = true;
-    $('login').innerHTML = '';
     GL.sidebar.apply();
     $('app').hidden = false;
     // 메뉴에 쓰는 내 정보, 알림함 배지(안 읽은 알림 수), 공지사항 새 표시는 화면과 상관없이 미리 받아 둬요
