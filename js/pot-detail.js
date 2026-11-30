@@ -10,16 +10,11 @@
   var state = null; // 화면 상태 (들어올 때마다 새로 만들어요)
   var image = null; // 이미지 모달 열림 여부
 
-  var DEFAULT_VISUAL = { icon: 'plant', color: '#2b8555', photo: null };
-  function visualOf(id) { return GL.store.visuals[id] || DEFAULT_VISUAL; }
+  function visualOf(id) { return GL.potVisual(id) || ui.DEFAULT_VISUAL; }
 
   /* ---------- 작은 컴포넌트 ---------- */
-  /* 화분 이미지: 사진이 있으면 사진, 없으면 색 배경 + 아이콘. size: 'md' | 'lg' */
-  function potImage(visual, size) {
-    var dim = size === 'lg' ? 'h-24 w-24' : 'h-12 w-12';
-    if (visual.photo) return '<img src="' + esc(visual.photo) + '" alt="화분 이미지" class="' + dim + ' shrink-0 rounded-2xl object-cover">';
-    return '<span class="' + dim + ' flex shrink-0 items-center justify-center rounded-2xl text-white" style="background-color:' + esc(visual.color) + '">' + icon(visual.icon, size === 'lg' ? 38 : 22) + '</span>';
-  }
+  /* 화분 이미지: ui.PotImage를 써요. size: 'md'(상단 제목 옆) | 'lg'(큰 이미지) */
+  function potImage(visual, size) { return ui.PotImage({ visual: visual, size: size === 'lg' ? 'xl' : 'lg' }); }
 
   function measurementRow(label, value) {
     return (
@@ -52,7 +47,6 @@
   }
 
   /* ---------- 이미지 모달 ---------- */
-  var COLORS = ['#2b8555', '#45a874', '#8a6f43', '#607b93', '#8b6e76'];
   function imageModalHtml(visual) {
     return ui.ModalShell({
       labelledby: 'pot-image-modal-title',
@@ -60,17 +54,7 @@
         '<div class="w-full max-w-[480px] rounded-[24px] bg-white p-6 shadow-[0_28px_80px_rgba(23,33,29,0.22)] sm:p-8">' +
         '<div class="flex items-start justify-between"><div><p class="text-[13px] font-semibold text-[#5f6964]">화분 꾸미기</p>' +
         '<h2 id="pot-image-modal-title" class="mt-1 text-xl font-bold text-[#1d2924]">화분 이미지 바꾸기</h2></div>' + ui.ModalClose() + '</div>' +
-        '<div class="mt-7"><p class="text-[13px] font-bold text-[#526059]">아이콘 선택</p><div class="mt-3 flex gap-3">' +
-        ['plant', 'drop'].map(function (ic) {
-          var on = visual.icon === ic && !visual.photo;
-          return '<button data-action="img-icon" data-value="' + ic + '" aria-label="' + (ic === 'plant' ? '식물 아이콘' : '물방울 아이콘') + '" class="flex h-14 w-14 items-center justify-center rounded-xl border ' +
-            (on ? 'border-brand bg-[#eef3ef] text-brand' : 'border-[#e2e6e2] text-[#748079]') + '">' + icon(ic, 23) + '</button>';
-        }).join('') + '</div></div>' +
-        '<div class="mt-6"><p class="text-[13px] font-bold text-[#526059]">배경색 선택</p><div class="mt-3 flex gap-3">' +
-        COLORS.map(function (c) {
-          var on = visual.color === c && !visual.photo;
-          return '<button data-action="img-color" data-value="' + c + '" aria-label="배경색 선택" class="h-9 w-9 rounded-full border-4 border-white shadow-sm ring-2 ' + (on ? 'ring-brand' : 'ring-[#e4e8e4]') + '" style="background-color:' + c + '"></button>';
-        }).join('') + '</div></div>' +
+        '<div class="mt-7">' + ui.VisualPicker({ visual: visual, iconAction: 'img-icon', colorAction: 'img-color' }) + '</div>' +
         '<label class="mt-7 flex cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-[#dbe1dc] bg-[#fafbf9] px-4 py-5 text-sm font-bold text-[#536159] hover:border-[#a8b4ad]">사진 업로드' +
         '<input type="file" accept="image/*" class="sr-only" data-change="img-photo"></label>' +
         '<button data-action="modal-close" class="mt-6 flex h-12 w-full items-center justify-center rounded-xl bg-brand text-sm font-bold text-white">적용하기</button></div>'

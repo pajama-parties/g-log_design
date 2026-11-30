@@ -61,11 +61,30 @@
     return '<div class="skeleton ' + (cls || '') + '"></div>';
   };
 
-  /* ---------- 카드: 바깥 연회색 + 안쪽 흰색 ---------- */
+  /* ---------- 카드: 바깥 연회색 + 안쪽 흰색 ----------
+     o.body: 흰 카드 하나, o.bodies: 흰 카드 여러 개를 회색 틀 하나에 쌓을 때 (배열) */
   ui.Card = function (o) {
+    if (o.bodies) {
+      return (
+        '<section class="space-y-3 rounded-2xl bg-[#f2f4f1] p-3 ' + (o.cls || '') + '">' +
+        o.bodies.map(function (b) { return '<div class="rounded-xl bg-white p-5 ' + (o.innerCls || '') + '">' + b + '</div>'; }).join('') + '</section>'
+      );
+    }
     return (
       '<section class="rounded-2xl bg-[#f2f4f1] p-3 ' + (o.cls || '') + '">' +
       '<div class="h-full rounded-xl bg-white p-5 ' + (o.innerCls || '') + '">' + o.body + '</div></section>'
+    );
+  };
+
+  /* ---------- 날짜 묶음 박스: 회색 틀 하나 + 흰 카드 하나, 항목은 줄로 나눠요 (알림함·조언 기록) ----------
+     o.label: 묶음 이름(예: '오늘'), o.count: 개수(선택), o.labelHtml: 이름 자리를 직접 채울 때(스켈레톤 등), o.items: 항목 HTML 배열 */
+  ui.GroupBox = function (o) {
+    var label = o.labelHtml != null ? o.labelHtml :
+      '<p class="flex items-center gap-1.5 px-1 pb-3 text-sm font-bold text-[#3f4b45]">' + o.label +
+      (o.count != null ? '<span class="text-[13px] font-semibold text-[#6b7570]">' + o.count + '</span>' : '') + '</p>';
+    return (
+      '<div class="rounded-2xl bg-[#f2f4f1] p-3 ' + (o.cls || '') + '">' + label +
+      '<div class="divide-y divide-[#eef0ed] overflow-hidden rounded-xl bg-white">' + [].concat(o.items || []).join('') + '</div></div>'
     );
   };
 
@@ -115,6 +134,50 @@
     '오프라인': 'bg-offline-tint text-offline',
     '수집 대기': 'bg-[#efefeb] text-[#747970]'
   };
+  /* ---------- 화분 꾸미기: 아이콘 + 배경색 (화분 등록 모달, 화분 상세의 이미지 모달에서 같이 써요) ---------- */
+  ui.POT_ICONS = [
+    ['plant', '식물'], ['pot', '화분'], ['leaf', '잎'], ['flower', '꽃'], ['cactus', '선인장'], ['tree', '나무'], ['drop', '물방울']
+  ];
+  ui.POT_COLORS = ['#2b8555', '#45a874', '#8a6f43', '#c27a3a', '#b85c5c', '#607b93', '#7a6a9e', '#8b6e76'];
+  ui.DEFAULT_VISUAL = { icon: 'plant', color: '#2b8555', photo: null };
+  /* 저장된 꾸미기 값. 없으면 null (목록에서는 상태 색 아이콘을 대신 보여줘요) */
+  GL.potVisual = function (id) { return (GL.store.visuals && GL.store.visuals[id]) || null; };
+
+  /* 화분 이미지: 사진이 있으면 사진, 없으면 색 배경 + 아이콘. size: 'sm' | 'md' | 'lg' | 'xl' */
+  var POT_IMG = {
+    sm: ['h-9 w-9 rounded-xl', 17], md: ['h-11 w-11 rounded-xl', 20],
+    lg: ['h-12 w-12 rounded-2xl', 22], xl: ['h-24 w-24 rounded-2xl', 38]
+  };
+  ui.PotImage = function (o) {
+    var v = o.visual || ui.DEFAULT_VISUAL;
+    var sz = POT_IMG[o.size || 'md'];
+    if (v.photo) return '<img src="' + esc(v.photo) + '" alt="화분 이미지" class="' + sz[0] + ' shrink-0 object-cover">';
+    return '<span class="' + sz[0] + ' flex shrink-0 items-center justify-center text-white" style="background-color:' + esc(v.color) + '">' + icon(v.icon, sz[1]) + '</span>';
+  };
+
+  /* 아이콘·배경색 고르기. o.visual: 지금 값, o.iconAction / o.colorAction: 누를 때 보낼 data-action
+     o.tintSelected: 고른 아이콘을 고른 배경색으로 칠해서 미리보기처럼 보여줘요 */
+  ui.VisualPicker = function (o) {
+    var v = o.visual || ui.DEFAULT_VISUAL;
+    return (
+      '<div><p class="text-[13px] font-bold text-[#526059]">아이콘</p><div class="mt-3 flex flex-wrap gap-2">' +
+      ui.POT_ICONS.map(function (it) {
+        var on = v.icon === it[0] && !v.photo;
+        var tint = on && o.tintSelected;
+        return '<button type="button" data-action="' + o.iconAction + '" data-value="' + it[0] + '" aria-label="' + it[1] + ' 아이콘" aria-pressed="' + on + '" title="' + it[1] + '" ' +
+          'class="flex h-12 w-12 items-center justify-center rounded-xl border transition ' +
+          (tint ? 'text-white' : on ? 'border-brand bg-[#eef3ef] text-brand' : 'border-[#e2e6e2] text-[#748079] hover:bg-[#f4f6f3]') + '"' +
+          (tint ? ' style="background-color:' + esc(v.color) + ';border-color:' + esc(v.color) + '"' : '') + '>' + icon(it[0], 22) + '</button>';
+      }).join('') + '</div></div>' +
+      '<div class="mt-5"><p class="text-[13px] font-bold text-[#526059]">배경색</p><div class="mt-3 flex flex-wrap gap-3">' +
+      ui.POT_COLORS.map(function (c) {
+        var on = v.color === c && !v.photo;
+        return '<button type="button" data-action="' + o.colorAction + '" data-value="' + c + '" aria-label="배경색 ' + c + '" aria-pressed="' + on + '" ' +
+          'class="h-9 w-9 rounded-full border-4 border-white shadow-sm ring-2 ' + (on ? 'ring-brand' : 'ring-[#e4e8e4]') + '" style="background-color:' + c + '"></button>';
+      }).join('') + '</div></div>'
+    );
+  };
+
   ui.PlantPictogram = function (o) {
     var sm = o.size === 'sm';
     return (
@@ -208,6 +271,13 @@
   };
 
   /* ---------- 빈 화면 ---------- */
+  /* 보조 버튼: PrimaryButton과 같은 크기, 흰 바탕 + 테두리 */
+  ui.SecondaryButton = function (o) {
+    return (
+      '<button data-action="' + o.action + '"' + (o.disabled ? ' disabled' : '') + ' class="flex h-11 w-fit items-center gap-2 rounded-xl border border-[#d8ded9] bg-white px-4 text-sm font-bold text-[#3f4b45] transition hover:bg-[#f4f6f3]">' +
+      (o.iconHtml || '') + o.label + '</button>'
+    );
+  };
   ui.Empty = function (o) {
     return (
       '<div class="rounded-2xl bg-[#f2f4f1] py-' + (o.py || 20) + ' text-center">' +

@@ -15,7 +15,7 @@
     { key: 'advice', label: '새 조언', sub: '조언이 만들어질 때 알려요' }
   ];
 
-  var state = { filter: '전체', settingsOpen: true }; // 알림 설정 값은 GL.settings (data.js)에 있어요
+  var state = { filter: '전체' }; // 알림 설정 값은 GL.settings (data.js)에 있어요
 
   function matches(n, f) {
     if (f === '안 읽음') return n.unread;
@@ -49,25 +49,21 @@
     );
   }
 
-  /* 오늘·어제·이번 주 묶음: 회색 틀 하나 안에 흰 카드 하나, 알림은 줄로 나눠요 */
-  function groupBox(label, inner) {
-    return (
-      '<div class="rounded-2xl bg-[#f2f4f1] p-3">' + label +
-      '<div class="divide-y divide-[#eef0ed] overflow-hidden rounded-xl bg-white">' + inner + '</div></div>'
-    );
-  }
-
   function skeletonList() {
     var row = '<div class="flex w-full gap-4 p-5">' + ui.Skeleton('h-11 w-11 shrink-0 rounded-xl') +
       '<div class="flex-1">' + ui.Skeleton('h-4 w-48') + ui.Skeleton('mt-3 h-3 w-full max-w-[420px]') + ui.Skeleton('mt-2 h-3 w-2/3') + '</div></div>';
-    return '<div class="space-y-4">' + groupBox('<div class="px-1 pb-3">' + ui.Skeleton('h-4 w-10') + '</div>', row + row) + groupBox('<div class="px-1 pb-3">' + ui.Skeleton('h-4 w-10') + '</div>', row + row) + '</div>';
+    var box = ui.GroupBox({ labelHtml: '<div class="px-1 pb-3">' + ui.Skeleton('h-4 w-10') + '</div>', items: [row, row] });
+    return '<div class="space-y-4">' + box + box + '</div>';
   }
 
-  /* 알림 설정: 제목을 누르면 접고 펼 수 있어요 (접으면 제목만 보여요) */
-  function settingsCard() {
-    return ui.CollapsibleCard({
-      title: '알림 설정', open: state.settingsOpen, action: 'notice-settings-toggle',
+  /* 알림 설정 모달: 헤더의 '알림 설정' 버튼으로 열어요 */
+  function settingsModalHtml() {
+    return ui.ModalShell({
+      labelledby: 'notice-settings-title',
       body:
+        '<div class="flex max-h-[92vh] w-full max-w-[480px] flex-col overflow-y-auto rounded-[24px] bg-white p-6 shadow-[0_28px_80px_rgba(23,33,29,0.22)] sm:p-7">' +
+        '<div class="flex items-start justify-between gap-4"><div><p class="text-[13px] font-semibold text-[#5f6964]">알림</p>' +
+        '<h2 id="notice-settings-title" class="mt-1 text-xl font-bold text-[#1d2924]">알림 설정</h2></div>' + ui.ModalClose() + '</div>' +
         ui.List({
           divide: false, cls: 'mt-5 space-y-4',
           rows: SETTING_ROWS.map(function (r) {
@@ -78,7 +74,8 @@
           })
         }) +
         '<div class="mt-5 rounded-xl bg-[#f4f7f4] px-4 py-3 text-[13px] leading-5 text-[#6d7a73]">방해 금지 시간(밤 10시–오전 7시)에는 알림이 쌓이고, 아침에 한 번에 보여드려요.</div>' +
-        '<button data-action="account-open" class="mt-4 text-[13px] font-bold text-brand-ink hover:underline">계정에서 알림 받는 방법 바꾸기</button>'
+        '<button data-action="notice-settings-account" class="mt-4 w-fit text-[13px] font-bold text-brand-ink hover:underline">계정에서 알림 받는 방법 바꾸기</button>' +
+        '</div>'
     });
   }
 
@@ -132,20 +129,21 @@
         body = '<div class="space-y-4">' + GROUPS.map(function (g) {
           var items = visible.filter(function (n) { return n.group === g; });
           if (!items.length) return '';
-          return groupBox('<p class="flex items-center gap-1.5 px-1 pb-3 text-sm font-bold text-[#3f4b45]">' + g + '<span class="text-[13px] font-semibold text-[#6b7570]">' + items.length + '</span></p>', items.map(notice).join(''));
+          return ui.GroupBox({ label: g, count: items.length, items: items.map(notice) });
         }).join('') + '</div>';
       }
 
       return ui.Page({
         header: ui.PageHeader({
           eyebrow: '알림', title: '알림함',
-          actionHtml: ui.PrimaryButton({ action: 'notice-all-read', label: '모두 읽음으로 표시', iconHtml: icon('check', 17), disabled: loading || unread === 0 })
+          actionHtml: ui.SecondaryButton({ action: 'notice-settings-open', label: '알림 설정', iconHtml: icon('settings', 17) }) +
+            ui.PrimaryButton({ action: 'notice-all-read', label: '모두 읽음으로 표시', iconHtml: icon('check', 17), disabled: loading || unread === 0 })
         }),
         body:
           '<div class="mt-6">' + ui.FilterChips({ items: FILTERS, value: state.filter, action: 'notice-filter', counts: loading ? {} : counts }) + '</div>' +
           '<div class="mt-4 grid items-start gap-4 lg:grid-cols-12"><section class="lg:col-span-8">' +
-          ui.SectionHead({ title: loading ? '알림' : unread > 0 ? '안 읽은 알림 ' + unread + '개' : '모두 확인했어요', count: visible.length, loading: loading }) + body +
-          '</section><aside class="space-y-4 lg:sticky lg:top-6 lg:col-span-4 lg:self-start">' + settingsCard() + weeklyCard(loading) + '</aside></div>'
+          body +
+          '</section><aside class="lg:sticky lg:top-6 lg:col-span-4 lg:self-start">' + weeklyCard(loading) + '</aside></div>'
       });
     }
   };
@@ -166,6 +164,7 @@
     GL.renderChrome();
     GL.openPotByName(n.pot);
   });
-  GL.on('notice-settings-toggle', function () { state.settingsOpen = !state.settingsOpen; GL.refresh(); });
-  GL.on('notice-setting', function (el) { GL.settings[el.dataset.key] = !GL.settings[el.dataset.key]; GL.refresh(); GL.renderChrome(); });
+  GL.on('notice-settings-open', function () { GL.modal.open(settingsModalHtml()); });
+  GL.on('notice-setting', function (el) { GL.settings[el.dataset.key] = !GL.settings[el.dataset.key]; GL.modal.set(settingsModalHtml()); GL.renderChrome(); });
+  GL.on('notice-settings-account', function () { GL.modal.close(); GL.go('/account'); });
 })();

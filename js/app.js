@@ -184,11 +184,30 @@
     $('popover-root').innerHTML = popoverHtml();
   };
 
+  /* ---------- 화면 높이 맞추기 ----------
+     data-fit-height="아래 여백(px)" 이 붙은 요소는 큰 화면(1024px 이상)에서 창 아래 끝까지만 차지해요.
+     페이지는 그대로 두고 그 요소 안에서만 스크롤되게 할 때 써요 (예: 내 식물 화분 목록). */
+  GL.fitHeights = function () {
+    var els = document.querySelectorAll('[data-fit-height]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (window.innerWidth < 1024) { el.style.height = ''; continue; }
+      var top = el.getBoundingClientRect().top + window.scrollY;
+      var gap = Number(el.getAttribute('data-fit-height')) || 0;
+      el.style.height = Math.max(320, window.innerHeight - top - gap) + 'px';
+    }
+  };
+  window.addEventListener('resize', function () { GL.fitHeights(); });
+
+  function paint(page) {
+    $('view').innerHTML = page.render();
+    GL.fitHeights();
+  }
+
   /* ---------- 화면 그리기 ---------- */
   GL.refresh = function () {
     if (!GL.route) return;
-    var page = GL.pages[GL.route.name];
-    $('view').innerHTML = page.render();
+    paint(GL.pages[GL.route.name]);
   };
 
   GL.go = function (path) {
@@ -226,7 +245,7 @@
     if (page.enter) page.enter(r.params);
     window.scrollTo(0, 0);
     GL.renderChrome();
-    $('view').innerHTML = page.render();
+    paint(page);
     GL.load(page.need || [], function () {
       if (GL.route === r) GL.refresh(); // 데이터가 도착하면 스켈레톤을 실제 내용으로 바꿔요
     });

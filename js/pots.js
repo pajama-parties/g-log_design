@@ -22,14 +22,20 @@
     return chart.sparkline(pot.hourly || [], pot.status === '오프라인');
   }
 
+  /* 꾸미기(아이콘·색)를 정한 화분은 그 모양으로, 아니면 상태 색 아이콘으로 보여줘요 */
+  function potIcon(pot, size) {
+    var v = GL.potVisual(pot.id);
+    return v ? ui.PotImage({ visual: v, size: size }) : ui.PlantPictogram({ status: pot.status, size: size === 'sm' ? 'sm' : undefined });
+  }
+
   function potCard(pot) {
     var offline = pot.status === '오프라인';
     var waiting = pot.status === '수집 대기';
     var pos = Math.min(98, Math.max(2, pot.value == null ? 0 : pot.value));
     return (
       '<button data-action="pots-open" data-id="' + pot.id + '" aria-label="' + esc(pot.name) + ' 상세 보기" ' +
-      'class="group rounded-2xl bg-[#f2f4f1] p-3 text-left transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(39,55,47,0.08)]"><div class="rounded-xl bg-white p-5">' +
-      '<div class="flex items-start justify-between gap-3"><div class="flex min-w-0 items-center gap-3">' + ui.PlantPictogram({ status: pot.status }) +
+      'class="group rounded-xl bg-white p-5 text-left transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(39,55,47,0.08)]">' +
+      '<div class="flex items-start justify-between gap-3"><div class="flex min-w-0 items-center gap-3">' + potIcon(pot, 'md') +
       '<div class="min-w-0"><h3 class="truncate text-base font-bold tracking-[-0.025em] text-[#1d2924]">' + esc(pot.name) + '</h3>' +
       '<p class="mt-1 truncate text-sm text-[#5f6964]">' + esc(pot.plantType) + ' · ' + esc(pot.soil) + '</p></div></div>' + ui.StatusChip(pot.status) + '</div>' +
       '<div class="mt-6 flex min-h-12 items-end justify-between gap-3">' +
@@ -43,15 +49,15 @@
         '<span class="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm ' + (offline ? 'bg-offline' : 'bg-brand') + '" style="left:' + pos + '%"></span></div>') +
       '<div class="' + (waiting ? 'mt-5' : 'mt-4') + ' rounded-lg bg-[#f6f7f5] px-3 py-2">' + sparkBlock(pot) + '</div>' +
       '<div class="mt-4 flex items-center justify-between border-t border-[#edf0ec] pt-3"><span class="text-[13px] font-semibold text-[#5f6964]">최근 24시간</span>' +
-      '<span class="flex items-center gap-1 text-sm font-semibold text-[#40544b]">상세 보기 ' + icon('chevron', 13) + '</span></div></div></button>'
+      '<span class="flex items-center gap-1 text-sm font-semibold text-[#40544b]">상세 보기 ' + icon('chevron', 13) + '</span></div></button>'
     );
   }
 
   function potCardSkeleton() {
     return (
-      '<div class="rounded-2xl bg-[#f2f4f1] p-3"><div class="rounded-xl bg-white p-5"><div class="flex items-center gap-3">' + ui.Skeleton('h-11 w-11 rounded-xl') +
+      '<div class="rounded-xl bg-white p-5"><div class="flex items-center gap-3">' + ui.Skeleton('h-11 w-11 rounded-xl') +
       '<div class="flex-1">' + ui.Skeleton('h-4 w-32') + ui.Skeleton('mt-2 h-3 w-24') + '</div></div>' +
-      ui.Skeleton('mt-6 h-9 w-20') + ui.Skeleton('mt-5 h-1.5 w-full') + ui.Skeleton('mt-4 h-14 w-full') + ui.Skeleton('mt-4 h-4 w-full') + '</div></div>'
+      ui.Skeleton('mt-6 h-9 w-20') + ui.Skeleton('mt-5 h-1.5 w-full') + ui.Skeleton('mt-4 h-14 w-full') + ui.Skeleton('mt-4 h-4 w-full') + '</div>'
     );
   }
 
@@ -75,7 +81,7 @@
         return (
           '<li class="rounded-xl bg-white">' +
           '<button data-action="pots-status-toggle" data-id="' + p.id + '" aria-expanded="' + open + '" class="flex w-full items-center gap-3 p-3.5 text-left">' +
-          ui.PlantPictogram({ status: p.status, size: 'sm' }) +
+          potIcon(p, 'sm') +
           '<span class="min-w-0 flex-1"><span class="block truncate text-[15px] font-bold text-[#26322d]">' + esc(p.name) + '</span>' +
           '<span class="mt-0.5 block truncate text-[13px] text-[#5f6964]">' + esc(p.received) + '</span></span>' + ui.StatusChip(p.status) +
           '<span class="shrink-0 text-[#7a847f] transition-transform ' + (open ? '-rotate-90' : 'rotate-90') + '">' + icon('chevron', 15) + '</span></button>' +
@@ -104,6 +110,8 @@
     if (a.step === 1) {
       body =
         '<form class="mt-7 space-y-5" data-submit="add-step1">' +
+        /* 아이콘·배경색: 고른 아이콘이 고른 색으로 칠해져서 미리보기 역할도 해요 */
+        '<div data-picker>' + ui.VisualPicker({ visual: a.visual, iconAction: 'add-icon', colorAction: 'add-color', tintSelected: true }) + '</div>' +
         ui.TextField({ label: '화분 이름 <span class="text-[#a84832]">필수</span>', value: a.name, input: 'add-name', required: true, autofocus: true, placeholder: '예: 서재 필로덴드론' }) +
         ui.TextField({ label: '작물', value: a.plantType, input: 'add-plant', placeholder: '예: 필로덴드론' }) +
         ui.TextField({ label: '흙 종류', value: a.soil, input: 'add-soil', placeholder: '예: 실내식물용 배양토' }) +
@@ -145,7 +153,7 @@
   }
 
   function openAdd() {
-    add = { step: 1, name: '', plantType: '', soil: '', seconds: 600, connected: false, code: 'K7P-3QX' };
+    add = { step: 1, name: '', plantType: '', soil: '', visual: Object.assign({}, ui.DEFAULT_VISUAL), seconds: 600, connected: false, code: 'K7P-3QX' };
     GL.modal.open(addModalHtml(), function () { stopTimers(); add = null; });
   }
 
@@ -154,6 +162,14 @@
   GL.onInput('add-name', function (el) { add.name = el.value; });
   GL.onInput('add-plant', function (el) { add.plantType = el.value; });
   GL.onInput('add-soil', function (el) { add.soil = el.value; });
+  /* 입력한 글자가 지워지지 않게 모달 전체를 다시 그리지 않고, 미리보기와 고르기 버튼만 바꿔요 */
+  function setAddVisual(patch, el) {
+    Object.assign(add.visual, patch);
+    var box = el.closest('[data-picker]');
+    if (box) box.innerHTML = ui.VisualPicker({ visual: add.visual, iconAction: 'add-icon', colorAction: 'add-color', tintSelected: true });
+  }
+  GL.on('add-icon', function (el) { setAddVisual({ icon: el.dataset.value }, el); });
+  GL.on('add-color', function (el) { setAddVisual({ color: el.dataset.value }, el); });
 
   GL.onSubmit('add-step1', function () {
     add.step = 2;
@@ -167,8 +183,10 @@
     timers.connect = setTimeout(function () {
       stopTimers();
       add.connected = true;
+      var newId = Date.now();
+      GL.store.visuals[newId] = Object.assign({}, add.visual); // 등록할 때 고른 아이콘·색상
       GL.store.managedPots.push({
-        id: Date.now(),
+        id: newId,
         sensorId: 'GL-' + Math.floor(1000 + Math.random() * 9000),
         growingDays: 1,
         name: add.name,
@@ -200,7 +218,7 @@
       FILTERS.forEach(function (f) { counts[f] = f === '전체' ? list.length : list.filter(function (p) { return p.status === f; }).length; });
 
       var addCard =
-        '<button data-action="pots-add" class="flex min-h-[304px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#d9dfda] bg-[#fafbf9] p-6 text-[#718078] transition hover:border-[#9eaaa3] hover:bg-[#f5f7f4]">' +
+        '<button data-action="pots-add" class="flex min-h-[304px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#d9dfda] bg-[#fafbf9] p-6 text-[#718078] transition hover:border-[#9eaaa3] hover:bg-[#f5f7f4]">' +
         '<span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#edf1ed] text-[#40554b]">' + icon('plus', 22) + '</span>' +
         '<span class="mt-4 text-sm font-bold text-[#425149]">화분 추가</span><span class="mt-1 text-[13px] text-[#6b7570]">새 센서를 연결해 보세요.</span></button>';
 
@@ -221,9 +239,12 @@
         body:
           '<div class="mt-6">' + ui.FilterChips({ items: FILTERS, value: state.filter, action: 'pots-filter', counts: loading ? {} : counts }) + '</div>' +
           '<div class="mt-4 grid items-start gap-4 lg:grid-cols-12"><section class="lg:col-span-8">' +
-          ui.SectionHead({ title: '화분별 수분 상태', count: visible.length, loading: loading }) +
-          '<div class="grid gap-4 sm:grid-cols-2">' + cards + '</div>' +
-          (!loading && visible.length === 0 ? ui.Empty({ title: '해당 상태의 화분이 없어요.', py: 16 }) : '') +
+          /* 화분 카드는 회색 틀 하나에 모으고, 큰 화면에서는 창 높이에 맞춰 고정되고 틀 안에서만 스크롤돼요 (data-fit-height, .pots-scroll) */
+          '<div class="rounded-2xl bg-[#f2f4f1] p-3">' +
+          (!loading && visible.length === 0
+            ? '<div class="rounded-xl bg-white">' + ui.Empty({ title: '해당 상태의 화분이 없어요.', py: 16 }) + '</div>'
+            : '<div data-fit-height="60" class="advice-scroll pots-scroll grid gap-3 sm:grid-cols-2">' + cards + '</div>') +
+          '</div>' +
           '</section><div class="lg:col-span-4">' + panel + '</div></div>'
       });
     }

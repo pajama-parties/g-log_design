@@ -19,6 +19,12 @@
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     chevron: '<path d="m9 18 6-6-6-6"/>',
     drop: '<path d="M12 3S6 10 6 15a6 6 0 0 0 12 0c0-5-6-12-6-12Z"/>',
+    /* 화분 아이콘으로 고를 수 있는 식물 모양들 (ui.POT_ICONS) */
+    pot: '<path d="M5 11h14l-1.6 9H6.6L5 11Z"/><path d="M12 11V6"/><path d="M12 8c-1.5-2-3.5-2.6-5.2-2 .6 2 2.6 3 5.2 2Z"/><path d="M12 7c1.5-2 3.5-2.6 5.2-2-.6 2-2.6 3-5.2 2Z"/>',
+    leaf: '<path d="M5 20C5 11 10 5 20 4c0 10-6 15-15 16Z"/><path d="m5 20 8-8"/>',
+    flower: '<circle cx="12" cy="8" r="1.8"/><circle cx="12" cy="4.6" r="2"/><circle cx="15.4" cy="8" r="2"/><circle cx="12" cy="11.4" r="2"/><circle cx="8.6" cy="8" r="2"/><path d="M12 13.4V21"/><path d="M12 18c-1.5-2-3.5-2.5-5-2.5 0 1.8 2 3 5 2.5Z"/>',
+    cactus: '<path d="M10 20V6a2 2 0 0 1 4 0v14"/><path d="M10 13H8a2 2 0 0 1-2-2V9"/><path d="M14 11h2a2 2 0 0 0 2-2V7"/><path d="M6 20h12"/>',
+    tree: '<path d="M12 21v-5"/><path d="M12 3 6.5 10H9l-4 6h14l-4-6h2.5L12 3Z"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',
     check: '<path d="m5 12 4 4L19 6"/>',

@@ -12,7 +12,7 @@
   function adviceCard(a) {
     var open = String(state.openId) === String(a.id);
     return (
-      '<article class="rounded-2xl bg-[#f2f4f1] p-3"><div class="rounded-xl bg-white p-5"><div class="flex flex-wrap items-center gap-2">' +
+      '<article class="p-5"><div class="flex flex-wrap items-center gap-2">' +
       '<button data-action="advice-open-pot" data-pot="' + esc(a.pot) + '" class="text-sm font-bold text-[#26322d] hover:underline">' + esc(a.pot) + '</button>' + ui.ToneChip(a.tone) +
       (a.helpful === true ? '<span class="flex items-center gap-1 rounded-full bg-brand-tint px-2 py-0.5 text-xs font-bold text-brand-ink">' + icon('thumb', 12) + '도움됨</span>' : '') +
       '<span class="ml-auto text-[13px] text-[#6b7570]">' + esc(a.time) + '</span></div>' +
@@ -23,29 +23,27 @@
       '<div class="ml-auto flex items-center gap-2">' +
       '<button data-action="advice-helpful" data-id="' + a.id + '" data-value="up" aria-pressed="' + (a.helpful === true) + '" class="flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-bold transition ' + (a.helpful === true ? 'bg-brand-tint text-brand-ink' : 'border border-[#dfe4df] text-[#66716b]') + '">' + icon('thumb', 14) + '도움이 됐어요</button>' +
       '<button data-action="advice-helpful" data-id="' + a.id + '" data-value="down" aria-pressed="' + (a.helpful === false) + '" class="h-9 rounded-full px-3.5 text-[13px] font-bold transition ' + (a.helpful === false ? 'bg-[#eff0ef] text-[#505852]' : 'border border-[#dfe4df] text-[#66716b]') + '">아쉬워요</button>' +
-      '</div></div></div></article>'
+      '</div></div></article>'
     );
   }
 
   function skeletonList() {
-    var row = '<div class="rounded-2xl bg-[#f2f4f1] p-3"><div class="rounded-xl bg-white p-5">' + ui.Skeleton('h-4 w-40') + ui.Skeleton('mt-4 h-3 w-full') + ui.Skeleton('mt-2 h-3 w-3/4') + '</div></div>';
-    return '<div class="space-y-3">' + row + row + row + '</div>';
+    var row = '<div class="p-5">' + ui.Skeleton('h-4 w-40') + ui.Skeleton('mt-4 h-3 w-full') + ui.Skeleton('mt-2 h-3 w-3/4') + '</div>';
+    var box = ui.GroupBox({ labelHtml: '<div class="px-1 pb-3">' + ui.Skeleton('h-4 w-10') + '</div>', items: [row, row] });
+    return '<div class="space-y-4">' + box + box + '</div>';
   }
 
   function sidePanels(items, loading) {
     var helpful = items.filter(function (a) { return a.helpful === true; }).length;
-    var summary = ui.Card({
-      body:
-        '<h2 class="text-lg font-bold text-[#1d2924]">이번 주 요약</h2><div class="mt-5 grid grid-cols-2 gap-3">' +
-        '<div class="rounded-xl bg-[#f4f5f3] p-4"><p class="text-[13px] text-[#6b7570]">받은 조언</p><p class="mt-1 text-2xl font-bold text-[#1d2924]">' + (loading ? ui.Skeleton('h-7 w-10') : items.length + '개') + '</p></div>' +
-        '<div class="rounded-xl bg-[#f4f5f3] p-4"><p class="text-[13px] text-[#6b7570]">도움이 됐어요</p><p class="mt-1 text-2xl font-bold text-[#1d2924]">' + (loading ? ui.Skeleton('h-7 w-10') : helpful + '개') + '</p></div></div>' +
-        '<p class="mt-4 text-[13px] leading-5 text-[#5f6964]">남겨 주신 반응은 이후 조언을 다듬는 데 쓰여요.</p>'
-    });
-    var how = ui.Card({
-      body:
-        '<h2 class="text-lg font-bold text-[#1d2924]">조언은 이렇게 만들어져요</h2><p class="mt-3 text-sm leading-6 text-[#68736d]">센서가 기록한 수분 변화, 작물과 흙 종류, 설정한 경보 기준을 함께 보고 만들어요. 식물의 겉모습까지 알 수는 없으니, 중요한 판단은 흙 상태를 직접 확인한 뒤에 해 주세요.</p>'
-    });
-    return '<aside class="grid gap-4 lg:sticky lg:top-6 lg:col-span-4 lg:self-start">' + summary + how + '</aside>';
+    var summary =
+      '<h2 class="text-lg font-bold text-[#1d2924]">이번 주 요약</h2><div class="mt-5 grid grid-cols-2 gap-3">' +
+      '<div class="rounded-xl bg-[#f4f5f3] p-4"><p class="text-[13px] text-[#6b7570]">받은 조언</p><p class="mt-1 text-2xl font-bold text-[#1d2924]">' + (loading ? ui.Skeleton('h-7 w-10') : items.length + '개') + '</p></div>' +
+      '<div class="rounded-xl bg-[#f4f5f3] p-4"><p class="text-[13px] text-[#6b7570]">도움이 됐어요</p><p class="mt-1 text-2xl font-bold text-[#1d2924]">' + (loading ? ui.Skeleton('h-7 w-10') : helpful + '개') + '</p></div></div>' +
+      '<p class="mt-4 text-[13px] leading-5 text-[#5f6964]">남겨 주신 반응은 이후 조언을 다듬는 데 쓰여요.</p>';
+    var how =
+      '<h2 class="text-lg font-bold text-[#1d2924]">조언은 이렇게 만들어져요</h2><p class="mt-3 text-sm leading-6 text-[#68736d]">센서가 기록한 수분 변화, 작물과 흙 종류, 설정한 경보 기준을 함께 보고 만들어요. 식물의 겉모습까지 알 수는 없으니, 중요한 판단은 흙 상태를 직접 확인한 뒤에 해 주세요.</p>';
+    /* 요약과 설명을 회색 틀 하나에 흰 카드 두 개로 담아요 */
+    return '<aside class="lg:sticky lg:top-6 lg:col-span-4 lg:self-start">' + ui.Card({ bodies: [summary, how] }) + '</aside>';
   }
 
   pages.advice = {
@@ -71,10 +69,10 @@
       if (loading) body = skeletonList();
       else if (!visible.length) body = ui.Empty({ icon: state.helpfulOnly ? 'thumb' : 'note', title: state.helpfulOnly ? '도움이 됐다고 표시한 조언이 없어요.' : '아직 받은 조언이 없어요.', sub: state.helpfulOnly ? '조언 아래 "도움이 됐어요"를 누르면 여기에 모여요.' : '' });
       else {
-        body = '<div class="space-y-6">' + GROUPS.map(function (g) {
+        body = '<div class="space-y-4">' + GROUPS.map(function (g) {
           var list = visible.filter(function (a) { return a.group === g; });
           if (!list.length) return '';
-          return '<div><p class="mb-2 px-1 text-[13px] font-bold text-[#5f6964]">' + g + '</p><div class="space-y-3">' + list.map(adviceCard).join('') + '</div></div>';
+          return ui.GroupBox({ label: g, count: list.length, items: list.map(adviceCard) });
         }).join('') + '</div>';
       }
 
@@ -93,7 +91,6 @@
         body:
           '<div class="mt-6 flex flex-wrap items-start gap-x-3 gap-y-1"><div class="min-w-0 flex-1">' + ui.FilterChips({ items: names, value: state.potFilter, action: 'advice-filter', counts: loading ? {} : counts }) + '</div>' + helpfulBtn + '</div>' +
           '<div class="mt-4 grid items-start gap-4 lg:grid-cols-12"><section class="lg:col-span-8">' +
-          ui.SectionHead({ title: state.helpfulOnly ? '도움이 된 조언' : '받은 조언', sub: state.potFilter === '전체' ? '모든 화분' : state.potFilter, count: visible.length, loading: loading }) +
           body + '</section>' + sidePanels(items, loading) + '</div>'
       });
     }

@@ -778,3 +778,14 @@
 
 /* 계정: 커뮤니티 활동 모달 목록 (모달 안에서만 스크롤돼요) */
 .activity-list { min-height: 0; }
+
+/* 내 식물: 화분 카드 목록은 큰 화면에서 회색 틀 안에서만 스크롤 (높이는 GL.fitHeights가 창에 맞춰 정해요).
+   padding/margin 6px은 카드 호버(살짝 뜨기·그림자)가 잘리지 않게 남겨 두는 공간이에요. */
+@media (min-width: 1024px) {
+  .pots-scroll {
+    overflow-y: auto;
+    align-content: start;
+    margin: -6px;
+    padding: 6px;
+  }
+}
