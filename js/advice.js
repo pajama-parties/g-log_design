@@ -17,12 +17,12 @@
       (a.helpful === true ? '<span class="flex items-center gap-1 rounded-full bg-brand-tint px-2 py-0.5 text-xs font-bold text-brand-ink">' + icon('thumb', 12) + '도움됨</span>' : '') +
       '<span class="ml-auto text-[13px] text-[#6b7570]">' + esc(a.time) + '</span></div>' +
       '<p class="mt-3 max-w-[62ch] text-pretty break-keep text-base font-semibold leading-7 tracking-[-0.01em] text-[#2f3b35]">' + esc(a.text) + '</p>' +
-      (open ? '<div class="mt-3 rounded-xl bg-[#f4f7f4] px-4 py-3 text-sm leading-6 text-[#4f5b55]"><p class="font-bold text-[#3f4b45]">이 조언의 근거</p><p class="mt-1">' + esc(a.basis) + '</p></div>' : '') +
-      '<div class="mt-4 flex flex-wrap items-center gap-2 border-t border-[#edf0ec] pt-3">' +
+      (open ? '<div class="mt-3 rounded-xl bg-[#eeede9] px-4 py-3 text-sm leading-6 text-[#4f5b55]"><p class="font-bold text-[#3f4b45]">이 조언의 근거</p><p class="mt-1">' + esc(a.basis) + '</p></div>' : '') +
+      '<div class="mt-4 flex flex-wrap items-center gap-2 border-t border-[#e4e1d9] pt-3">' +
       '<button data-action="advice-basis" data-id="' + a.id + '" aria-expanded="' + open + '" class="text-sm font-bold text-brand-ink hover:underline">' + (open ? '근거 접기' : '근거 보기') + '</button>' +
       '<div class="ml-auto flex items-center gap-2">' +
-      '<button data-action="advice-helpful" data-id="' + a.id + '" data-value="up" aria-pressed="' + (a.helpful === true) + '" class="flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-bold transition ' + (a.helpful === true ? 'bg-brand-tint text-brand-ink' : 'border border-[#dfe4df] text-[#66716b]') + '">' + icon('thumb', 14) + '도움이 됐어요</button>' +
-      '<button data-action="advice-helpful" data-id="' + a.id + '" data-value="down" aria-pressed="' + (a.helpful === false) + '" class="h-9 rounded-full px-3.5 text-[13px] font-bold transition ' + (a.helpful === false ? 'bg-[#eff0ef] text-[#505852]' : 'border border-[#dfe4df] text-[#66716b]') + '">아쉬워요</button>' +
+      '<button data-action="advice-helpful" data-id="' + a.id + '" data-value="up" aria-pressed="' + (a.helpful === true) + '" class="flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-bold transition ' + (a.helpful === true ? 'bg-brand-tint text-brand-ink' : 'border border-[#dbd7cc] text-[#66716b]') + '">' + icon('thumb', 14) + '도움이 됐어요</button>' +
+      '<button data-action="advice-helpful" data-id="' + a.id + '" data-value="down" aria-pressed="' + (a.helpful === false) + '" class="h-9 rounded-full px-3.5 text-[13px] font-bold transition ' + (a.helpful === false ? 'bg-[#eff0ef] text-[#505852]' : 'border border-[#dbd7cc] text-[#66716b]') + '">아쉬워요</button>' +
       '</div></div></article>'
     );
   }
@@ -37,8 +37,8 @@
     var helpful = items.filter(function (a) { return a.helpful === true; }).length;
     var summary =
       '<h2 class="text-lg font-bold text-[#1d2924]">이번 주 요약</h2><div class="mt-5 grid grid-cols-2 gap-3">' +
-      '<div class="rounded-xl bg-[#f4f5f3] p-4"><p class="text-[13px] text-[#6b7570]">받은 조언</p><p class="mt-1 text-2xl font-bold text-[#1d2924]">' + (loading ? ui.Skeleton('h-7 w-10') : items.length + '개') + '</p></div>' +
-      '<div class="rounded-xl bg-[#f4f5f3] p-4"><p class="text-[13px] text-[#6b7570]">도움이 됐어요</p><p class="mt-1 text-2xl font-bold text-[#1d2924]">' + (loading ? ui.Skeleton('h-7 w-10') : helpful + '개') + '</p></div></div>' +
+      '<div class="rounded-xl bg-[#eeede9] p-4"><p class="text-[13px] text-[#6b7570]">받은 조언</p><p class="mt-1 text-2xl font-bold text-[#1d2924]">' + (loading ? ui.Skeleton('h-7 w-10') : items.length + '개') + '</p></div>' +
+      '<div class="rounded-xl bg-[#eeede9] p-4"><p class="text-[13px] text-[#6b7570]">도움이 됐어요</p><p class="mt-1 text-2xl font-bold text-[#1d2924]">' + (loading ? ui.Skeleton('h-7 w-10') : helpful + '개') + '</p></div></div>' +
       '<p class="mt-4 text-[13px] leading-5 text-[#5f6964]">남겨 주신 반응은 이후 조언을 다듬는 데 쓰여요.</p>';
     var how =
       '<h2 class="text-lg font-bold text-[#1d2924]">조언은 이렇게 만들어져요</h2><p class="mt-3 text-sm leading-6 text-[#68736d]">센서가 기록한 수분 변화, 작물과 흙 종류, 설정한 경보 기준을 함께 보고 만들어요. 식물의 겉모습까지 알 수는 없으니, 중요한 판단은 흙 상태를 직접 확인한 뒤에 해 주세요.</p>';
@@ -79,7 +79,7 @@
       /* '도움이 된 조언만' 스위치 버튼: 화분 필터와 함께 쓸 수 있어요 */
       var helpfulBtn = loading ? '' :
         '<button data-action="advice-helpful-only" aria-pressed="' + state.helpfulOnly + '" class="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-bold transition ' +
-        (state.helpfulOnly ? 'border-brand bg-brand-tint text-brand-ink' : 'border-[#d8ded9] bg-white text-[#4b5751] hover:border-brand-bright') + '">' +
+        (state.helpfulOnly ? 'border-brand bg-brand-tint text-brand-ink' : 'border-[#dbd7cc] bg-white text-[#4b5751] hover:border-brand-bright') + '">' +
         icon(state.helpfulOnly ? 'check' : 'thumb', 15) + '도움이 된 조언만<span class="' + (state.helpfulOnly ? 'text-brand-ink/70' : 'text-[#6b7570]') + '">' + helpfulCount + '</span></button>';
 
       var spinner = '<span class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>';

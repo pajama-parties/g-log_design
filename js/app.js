@@ -99,7 +99,7 @@
 
   function sidebarToggleBtn(collapsed) {
     var label = collapsed ? '사이드바 펴기' : '사이드바 접기';
-    return '<button type="button" data-action="sidebar-toggle" aria-controls="sidebar" aria-expanded="' + !collapsed + '" aria-label="' + label + '" title="' + label + '" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#7a847f] transition hover:bg-[#f0f3ef] hover:text-[#1d2924]">' + icon('panel', 20) + '</button>';
+    return '<button type="button" data-action="sidebar-toggle" aria-controls="sidebar" aria-expanded="' + !collapsed + '" aria-label="' + label + '" title="' + label + '" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#7a847f] transition hover:bg-[#eeede9] hover:text-[#1d2924]">' + icon('panel', 20) + '</button>';
   }
 
   function sidebarHtml() {
@@ -109,20 +109,20 @@
       return (
         '<div class="flex flex-col items-center gap-2">' +
         '<a href="#/" class="flex h-14 items-center" aria-label="g-log 대시보드">' + ui.Logo({ mark: true, size: 'md' }) + '</a>' + sidebarToggleBtn(true) + '</div>' +
-        '<div class="mt-4 border-t border-[#e8ebe7] pt-4">' + ui.NavMenu({ items: MENU, active: active, variant: 'side', collapsed: true, badges: badges }) + '</div>' +
-        '<div class="mt-auto flex flex-col items-center gap-1 border-t border-[#e8ebe7] pt-4">' +
-        '<button data-action="account-open" aria-label="계정" title="계정" class="flex h-12 w-12 items-center justify-center rounded-xl transition ' + (active === '계정' ? 'bg-brand-tint' : 'hover:bg-[#f0f3ef]') + '">' + userChip(true) + '</button>' +
-        '<button data-action="logout" aria-label="로그아웃" title="로그아웃" class="flex h-10 w-10 items-center justify-center rounded-xl text-[#5f6964] hover:bg-[#f0f3ef]">' + icon('logout', 18) + '</button></div>'
+        '<div class="mt-4 border-t border-[#e4e1d9] pt-4">' + ui.NavMenu({ items: MENU, active: active, variant: 'side', collapsed: true, badges: badges }) + '</div>' +
+        '<div class="mt-auto flex flex-col items-center gap-1 border-t border-[#e4e1d9] pt-4">' +
+        '<button data-action="account-open" aria-label="계정" title="계정" class="flex h-12 w-12 items-center justify-center rounded-xl transition ' + (active === '계정' ? 'bg-brand-tint' : 'hover:bg-[#eeede9]') + '">' + userChip(true) + '</button>' +
+        '<button data-action="logout" aria-label="로그아웃" title="로그아웃" class="flex h-10 w-10 items-center justify-center rounded-xl text-[#5f6964] hover:bg-[#eeede9]">' + icon('logout', 18) + '</button></div>'
       );
     }
     return (
       '<div class="flex h-14 items-center justify-between gap-2"><a href="#/" class="flex items-center px-2" aria-label="g-log 대시보드">' + ui.Logo({ size: 'md' }) + '</a>' + sidebarToggleBtn(false) + '</div>' +
       '<p class="mt-6 px-3.5 text-xs font-bold tracking-wide text-[#7a847f]">메뉴</p>' +
       '<div class="mt-2">' + ui.NavMenu({ items: MENU, active: active, variant: 'side', badges: badges }) + '</div>' +
-      '<div class="mt-auto border-t border-[#e8ebe7] pt-4">' +
-      '<button data-action="account-open" class="flex w-full items-center gap-3 rounded-xl p-2 transition ' + (active === '계정' ? 'bg-brand-tint' : 'hover:bg-[#f0f3ef]') + '">' +
+      '<div class="mt-auto border-t border-[#e4e1d9] pt-4">' +
+      '<button data-action="account-open" class="flex w-full items-center gap-3 rounded-xl p-2 transition ' + (active === '계정' ? 'bg-brand-tint' : 'hover:bg-[#eeede9]') + '">' +
       userChip(false) + '<span class="text-[#7a847f]">' + icon('settings', 18) + '</span></button>' +
-      '<button data-action="logout" class="mt-1 flex h-10 w-full items-center gap-3 rounded-xl px-3.5 text-sm font-semibold text-[#5f6964] hover:bg-[#f0f3ef]">' + icon('logout', 18) + '로그아웃</button></div>'
+      '<button data-action="logout" class="mt-1 flex h-10 w-full items-center gap-3 rounded-xl px-3.5 text-sm font-semibold text-[#5f6964] hover:bg-[#eeede9]">' + icon('logout', 18) + '로그아웃</button></div>'
     );
   }
 
@@ -131,12 +131,12 @@
     var annOpen = GL.popover.kind === 'announce';
     var btn = 'relative flex h-11 w-11 items-center justify-center rounded-full transition ';
     return (
-      '<header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-[#eceeeb] bg-[#fbfcfa]/90 px-4 backdrop-blur sm:px-7 lg:h-[72px] lg:px-10">' +
+      '<header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-[#e4e1d9] bg-[#f6f6f6]/90 px-4 backdrop-blur sm:px-7 lg:h-[72px] lg:px-10">' +
       '<a href="#/" class="lg:hidden" aria-label="g-log 대시보드">' + ui.Logo({ size: 'sm' }) + '</a>' +
       '<p class="hidden text-sm font-semibold text-[#5f6964] lg:block">' + esc(GL.route ? GL.route.nav : '') + '</p>' +
       '<div class="ml-auto flex items-center gap-2">' +
       GL.finderButtonHtml() +
-      '<button data-action="announce-pop" data-pop-trigger aria-haspopup="dialog" aria-expanded="' + annOpen + '" aria-label="공지사항' + (annNew ? ' (새 공지 ' + annNew + '개)' : '') + '" title="공지사항" class="' + btn + (annOpen ? 'bg-brand text-white' : 'bg-[#f0f2ef] text-[#46524c] hover:bg-[#e7ebe6]') + '">' + icon('megaphone', 19) +
+      '<button data-action="announce-pop" data-pop-trigger aria-haspopup="dialog" aria-expanded="' + annOpen + '" aria-label="공지사항' + (annNew ? ' (새 공지 ' + annNew + '개)' : '') + '" title="공지사항" class="' + btn + (annOpen ? 'bg-brand text-white' : 'bg-[#e9e7e1] text-[#46524c] hover:bg-[#e4e1d9]') + '">' + icon('megaphone', 19) +
       (annNew ? '<span class="ann-dot" aria-hidden="true"></span>' : '') + '</button>' +
       '<button data-action="account-open" aria-label="계정" class="flex lg:hidden">' + userChip(true) + '</button>' +
       '</div></header>'

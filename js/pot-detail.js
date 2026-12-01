@@ -18,7 +18,7 @@
 
   function measurementRow(label, value) {
     return (
-      '<div class="flex items-center justify-between gap-3 border-b border-[#edf0ec] pb-3 last:border-0"><dt class="text-sm text-[#5f6964]">' + esc(label) + '</dt>' +
+      '<div class="flex items-center justify-between gap-3 border-b border-[#e4e1d9] pb-3 last:border-0"><dt class="text-sm text-[#5f6964]">' + esc(label) + '</dt>' +
       '<dd class="text-right text-sm font-bold text-[#334039]">' + esc(value) + '</dd></div>'
     );
   }
@@ -55,7 +55,7 @@
         '<div class="flex items-start justify-between"><div><p class="text-[13px] font-semibold text-[#5f6964]">화분 꾸미기</p>' +
         '<h2 id="pot-image-modal-title" class="mt-1 text-xl font-bold text-[#1d2924]">화분 이미지 바꾸기</h2></div>' + ui.ModalClose() + '</div>' +
         '<div class="mt-7">' + ui.VisualPicker({ visual: visual, iconAction: 'img-icon', colorAction: 'img-color' }) + '</div>' +
-        '<label class="mt-7 flex cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-[#dbe1dc] bg-[#fafbf9] px-4 py-5 text-sm font-bold text-[#536159] hover:border-[#a8b4ad]">사진 업로드' +
+        '<label class="mt-7 flex cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-[#dbd7cc] bg-[#faf9f7] px-4 py-5 text-sm font-bold text-[#536159] hover:border-[#a8b4ad]">사진 업로드' +
         '<input type="file" accept="image/*" class="sr-only" data-change="img-photo"></label>' +
         '<button data-action="modal-close" class="mt-6 flex h-12 w-full items-center justify-center rounded-xl bg-brand text-sm font-bold text-white">적용하기</button></div>'
     });
@@ -97,18 +97,18 @@
         '<div class="w-full max-w-[480px] rounded-[24px] bg-white p-6 shadow-[0_28px_80px_rgba(23,33,29,0.22)] sm:p-8">' +
         '<div class="flex items-start justify-between"><div><p class="text-[13px] font-semibold text-[#5f6964]">이 화분의 기준</p>' +
         '<h2 id="range-modal-title" class="mt-1 text-xl font-bold text-[#1d2924]">적정 범위</h2></div>' + ui.ModalClose() + '</div>' +
-        '<div class="mt-5 rounded-2xl bg-[#f4f7f4] p-4"><p class="text-sm font-semibold text-[#688076]">추천 범위</p>' +
+        '<div class="mt-5 rounded-2xl bg-[#eeede9] p-4"><p class="text-sm font-semibold text-[#688076]">추천 범위</p>' +
         '<p class="mt-1 text-[30px] font-bold tracking-[-0.04em] text-brand">' + RECOMMENDED.lower + '–' + RECOMMENDED.upper + '<span class="ml-1 text-sm font-semibold">%</span></p>' +
         '<p class="mt-2 text-[13px] leading-5 text-[#5f6964]">' + esc(pot.plantType) + '와 ' + esc(pot.soil) + ' 정보를 바탕으로 추천한 범위예요.</p></div>' +
         '<div class="mt-5 flex items-center justify-between"><p class="text-sm font-bold text-[#4f5c55]">경보 기준</p><p class="text-[13px] text-[#6b7570]">원형 핸들을 움직여 조절</p></div>' +
-        '<div class="relative mt-3 h-8"><div class="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[#e8ebe8]"></div>' +
+        '<div class="relative mt-3 h-8"><div class="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[#e4e1d9]"></div>' +
         '<span id="rng-fill" class="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-brand-bright" style="left:' + lower + '%;right:' + (100 - upper) + '%"></span>' +
         '<input type="range" min="5" max="95" value="' + lower + '" data-input="range-lower" class="range-control absolute inset-0 z-10 w-full" aria-label="적정 범위 하한">' +
         '<input type="range" min="5" max="95" value="' + upper + '" data-input="range-upper" class="range-control absolute inset-0 z-20 w-full" aria-label="적정 범위 상한"></div>' +
         '<div class="mt-3 grid grid-cols-2 gap-2">' +
-        '<div class="rounded-xl bg-[#f4f5f3] p-3"><p class="text-[13px] text-[#6b7570]">건조 기준</p><p class="mt-1 text-2xl font-bold"><span id="rng-lower-val">' + lower + '</span><span class="ml-0.5 text-[13px] font-semibold text-[#5f6964]">%</span></p></div>' +
-        '<div class="rounded-xl bg-[#f4f5f3] p-3"><p class="text-[13px] text-[#6b7570]">과습 기준</p><p class="mt-1 text-2xl font-bold"><span id="rng-upper-val">' + upper + '</span><span class="ml-0.5 text-[13px] font-semibold text-[#5f6964]">%</span></p></div></div>' +
-        '<div class="mt-6 flex justify-end gap-2"><button data-action="range-reset" class="h-12 rounded-xl border border-[#d9dfda] px-5 text-sm font-bold text-[#58655e]">추천값으로</button>' +
+        '<div class="rounded-xl bg-[#eeede9] p-3"><p class="text-[13px] text-[#6b7570]">건조 기준</p><p class="mt-1 text-2xl font-bold"><span id="rng-lower-val">' + lower + '</span><span class="ml-0.5 text-[13px] font-semibold text-[#5f6964]">%</span></p></div>' +
+        '<div class="rounded-xl bg-[#eeede9] p-3"><p class="text-[13px] text-[#6b7570]">과습 기준</p><p class="mt-1 text-2xl font-bold"><span id="rng-upper-val">' + upper + '</span><span class="ml-0.5 text-[13px] font-semibold text-[#5f6964]">%</span></p></div></div>' +
+        '<div class="mt-6 flex justify-end gap-2"><button data-action="range-reset" class="h-12 rounded-xl border border-[#dbd7cc] px-5 text-sm font-bold text-[#58655e]">추천값으로</button>' +
         '<button data-action="range-save" class="h-12 flex-1 rounded-xl bg-brand px-5 text-sm font-bold text-white hover:bg-brand-hover">기준 저장</button></div></div>'
     });
   }
@@ -149,48 +149,48 @@
         '<h1 class="text-[30px] font-bold tracking-[-0.045em] text-[#18231e] 2xl:text-[34px]">' + esc(pot.name) + '</h1>' + ui.StatusChip(pot.status) + '</div>' +
         '<p class="mt-0.5 text-sm text-[#6b7570]">' + esc(pot.plantType) + ' · ' + esc(pot.soil) + '</p></div></div></div>' +
         '<div class="flex flex-wrap gap-2">' +
-        '<button data-action="detail-image" class="flex h-10 w-fit items-center gap-2 rounded-full border border-[#dfe4df] bg-white px-4 text-[13px] font-bold text-[#45534c]">' + icon('plant', 16) + '화분 이미지 바꾸기</button>' +
+        '<button data-action="detail-image" class="flex h-10 w-fit items-center gap-2 rounded-full border border-[#dbd7cc] bg-white px-4 text-[13px] font-bold text-[#45534c]">' + icon('plant', 16) + '화분 이미지 바꾸기</button>' +
         '<button data-action="detail-share" class="flex h-10 w-fit items-center gap-2 rounded-full bg-brand px-4 text-[13px] font-bold text-white">' + icon('people', 16) + '커뮤니티에 기록 공유</button></div></header>';
 
       /* 현재 토양 수분 카드 */
       var current =
-        '<section class="rounded-2xl bg-[#f2f4f1] p-3"><div class="flex h-full min-h-[330px] flex-col rounded-xl bg-white p-5">' +
+        '<section class="rounded-2xl bg-[#eeede9] p-3"><div class="flex h-full min-h-[330px] flex-col rounded-xl bg-white p-5">' +
         '<div class="flex items-start justify-between gap-4"><div><p class="text-sm font-semibold text-[#5f6964]">현재 토양 수분</p><div class="mt-2">' + ui.StatusChip(pot.status) + '</div></div>' + potImage(visual) + '</div>' +
         '<p class="mt-3 text-[22px] font-bold tracking-[-0.035em] 2xl:text-[25px] ' + (offline ? 'text-[#737b77]' : 'text-[#26322d]') + '">' + (offline ? '3시간 넘게 값이 오지 않았어요' : esc(sentenceOf(pot))) + '</p>' +
-        '<div class="mt-4 grid grid-cols-3 gap-3 border-t border-[#edf0ec] pt-4">' + detailStat('마지막 물주기', w.last) + detailStat('평균 간격', w.interval) + detailStat('다음 예상', w.next, w.dday) + '</div>' +
+        '<div class="mt-4 grid grid-cols-3 gap-3 border-t border-[#e4e1d9] pt-4">' + detailStat('마지막 물주기', w.last) + detailStat('평균 간격', w.interval) + detailStat('다음 예상', w.next, w.dday) + '</div>' +
         '<p class="mt-4 text-[13px] leading-5 text-[#a65c35]">최근 수분 변화에 따라 예상 일정이 달라질 수 있어요.</p>' +
         '<div class="mt-auto pt-5">' +
         (waiting
           ? '<p class="text-2xl font-bold text-[#858e89]">수집 대기</p>'
           : '<strong class="block text-[52px] leading-none tracking-[-0.055em] 2xl:text-[58px] ' + (offline ? 'text-[#a0a6a3]' : 'text-[#17211d]') + '">' + pot.value + '<span class="ml-1 text-lg font-semibold">%</span></strong>') +
-        '<div class="mt-4 h-1.5 overflow-hidden rounded-full bg-[#e8ebe8]"><div class="h-full rounded-full ' + (offline ? 'bg-[#aeb4b1]' : 'bg-brand') + '" style="width:' + (waiting ? 0 : Math.min(100, pot.value || 0)) + '%"></div></div>' +
+        '<div class="mt-4 h-1.5 overflow-hidden rounded-full bg-[#e4e1d9]"><div class="h-full rounded-full ' + (offline ? 'bg-[#aeb4b1]' : 'bg-brand') + '" style="width:' + (waiting ? 0 : Math.min(100, pot.value || 0)) + '%"></div></div>' +
         '<p class="mt-3 text-[13px] font-semibold text-[#68736d]">' + esc(pot.received) + '</p>' +
         (offline ? '<button data-action="detail-reconnect" class="mt-5 flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-[13px] font-bold text-white">' + icon('clock', 15) + '센서 다시 연결</button>' : '') +
         '</div></div></section>';
 
       /* 수분 변화 그래프 */
       var history =
-        '<section class="min-w-0 rounded-2xl bg-[#f2f4f1] p-3"><div class="flex h-full flex-col rounded-xl bg-white p-5"><div class="flex flex-wrap items-start justify-between gap-3">' +
+        '<section class="min-w-0 rounded-2xl bg-[#eeede9] p-3"><div class="flex h-full flex-col rounded-xl bg-white p-5"><div class="flex flex-wrap items-start justify-between gap-3">' +
         '<div><h2 class="text-xl font-bold text-[#1d2924]">수분 변화</h2><p class="mt-1 text-[13px] text-[#6b7570]">초록 영역은 이 화분의 적정 범위(' + state.savedLower + '–' + state.savedUpper + '%)예요.</p></div>' +
         '<div class="flex flex-wrap items-center gap-2">' +
-        '<button data-action="range-open" class="flex h-10 items-center gap-1.5 rounded-xl border border-[#dfe4df] bg-white px-3.5 text-[13px] font-bold text-[#45534c] hover:bg-[#f5f7f4]">' + icon('settings', 15) + '적정 범위 설정</button>' +
+        '<button data-action="range-open" class="flex h-10 items-center gap-1.5 rounded-xl border border-[#dbd7cc] bg-white px-3.5 text-[13px] font-bold text-[#45534c] hover:bg-[#eeede9]">' + icon('settings', 15) + '적정 범위 설정</button>' +
         ui.Tabs({ items: ['24시간', '7일'], value: state.period, action: 'detail-period', variant: 'gray' }) + '</div></div>' +
         '<div class="detail-chart-fill mt-3">' + chart.history(pot, { period: state.period, lower: state.savedLower, upper: state.savedUpper, heightCls: 'h-full' }) + '</div></div></section>';
 
       /* 측정 상태 / AI 조언 */
       var measure =
-        '<section class="rounded-2xl bg-[#f2f4f1] p-3"><div class="flex h-full min-h-[330px] flex-col rounded-xl bg-white p-5">' +
+        '<section class="rounded-2xl bg-[#eeede9] p-3"><div class="flex h-full min-h-[330px] flex-col rounded-xl bg-white p-5">' +
         '<h2 class="text-xl font-bold text-[#1d2924]">측정 상태</h2><p class="mt-1 text-[13px] text-[#6b7570]">센서가 보내는 측정값의 수집 상태예요.</p>' +
         '<dl class="mt-6 space-y-4">' + measurementRow('측정 주기', '1시간') + measurementRow('빠진 측정값', offline ? '13%' : '0%') + measurementRow('마지막 수신 시각', pot.received) + '</dl>' +
-        '<button data-action="detail-reconnect" class="mt-auto h-10 w-full rounded-xl border border-[#cfd6d1] text-[13px] font-bold text-[#46554d]">센서 다시 연결</button></div></section>';
+        '<button data-action="detail-reconnect" class="mt-auto h-10 w-full rounded-xl border border-[#cdc8bb] text-[13px] font-bold text-[#46554d]">센서 다시 연결</button></div></section>';
 
       var advice =
-        '<section class="rounded-2xl bg-[#f2f4f1] p-3"><div class="flex h-full min-h-[330px] flex-col rounded-xl bg-white p-5">' +
+        '<section class="rounded-2xl bg-[#eeede9] p-3"><div class="flex h-full min-h-[330px] flex-col rounded-xl bg-white p-5">' +
         '<div class="flex items-center justify-between"><div><h2 class="text-xl font-bold text-[#1d2924]">AI 조언</h2><p class="mt-1 text-[13px] text-[#6b7570]">최근 받은 조언을 아래로 내려 확인하세요.</p></div>' +
         '<span class="rounded-full bg-brand-tint px-2.5 py-1 text-xs font-bold text-brand-ink">최근</span></div>' +
         '<div class="advice-scroll mt-4 max-h-[200px] space-y-2 overflow-y-auto pr-2">' +
         recentAdvice(pot).map(function (a) {
-          return '<div class="rounded-xl bg-[#f5f7f4] p-3.5"><p class="text-pretty text-[15px] font-semibold leading-6 text-[#2f3b35]">' + esc(a.text) + '</p><p class="mt-2 text-xs text-[#6b7570]">' + esc(a.time) + '</p></div>';
+          return '<div class="rounded-xl bg-[#eeede9] p-3.5"><p class="text-pretty text-[15px] font-semibold leading-6 text-[#2f3b35]">' + esc(a.text) + '</p><p class="mt-2 text-xs text-[#6b7570]">' + esc(a.time) + '</p></div>';
         }).join('') + '</div>' +
         '<button data-action="advice-request" class="mt-auto h-10 w-full rounded-xl bg-brand text-[13px] font-bold text-white">' + (state.adviceRequested ? '새 조언을 받았어요' : '새 조언 받기') + '</button></div></section>';
 
@@ -204,7 +204,7 @@
   };
 
   function skeleton() {
-    var card = function (h) { return '<section class="rounded-2xl bg-[#f2f4f1] p-3"><div class="rounded-xl bg-white p-5" style="min-height:' + h + 'px">' + ui.Skeleton('h-4 w-28') + ui.Skeleton('mt-4 h-8 w-48') + ui.Skeleton('mt-6 h-24 w-full') + '</div></section>'; };
+    var card = function (h) { return '<section class="rounded-2xl bg-[#eeede9] p-3"><div class="rounded-xl bg-white p-5" style="min-height:' + h + 'px">' + ui.Skeleton('h-4 w-28') + ui.Skeleton('mt-4 h-8 w-48') + ui.Skeleton('mt-6 h-24 w-full') + '</div></section>'; };
     return (
       '<div class="mx-auto w-full max-w-[1480px] px-4 pb-28 pt-5 sm:px-7 lg:px-10 lg:pb-12 lg:pt-8"><div class="flex items-center gap-3">' + ui.Skeleton('h-12 w-12 rounded-2xl') + '<div>' + ui.Skeleton('h-8 w-56') + ui.Skeleton('mt-2 h-4 w-40') + '</div></div>' +
       '<div class="mt-4 grid gap-3 lg:grid-cols-12"><div class="grid lg:col-span-4">' + card(460) + '</div><div class="grid lg:col-span-8">' + card(460) + '</div></div>' +

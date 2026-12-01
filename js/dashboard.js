@@ -10,8 +10,8 @@
   var pages = (GL.pages = GL.pages || {});
 
   var state = { selectedId: null, period: '24시간', done: {} }; // done: 체크한 할 일 { 키: true }
-  var BOX = 'rounded-2xl bg-[#f2f4f1] p-4 2xl:p-5'; // 대시보드 카드 바깥 틀 (모든 칸이 같은 여백)
-  var SOLO = 'rounded-2xl border border-[#e5e8e4] bg-white p-5 2xl:p-6'; // 내용이 하나뿐인 칸은 회색 틀 없이 흰 카드 한 겹
+  var BOX = 'rounded-2xl bg-[#eeede9] p-4 2xl:p-5'; // 대시보드 카드 바깥 틀 (모든 칸이 같은 여백)
+  var SOLO = 'rounded-2xl border border-[#e4e1d9] bg-white p-5 2xl:p-6'; // 내용이 하나뿐인 칸은 회색 틀 없이 흰 카드 한 겹
 
   function priorityPot(pots) {
     return (
@@ -33,13 +33,13 @@
   /* ---------- 1줄 가운데: 상태 요약 타일 ---------- */
   function summaryTiles(pots, loading) {
     if (loading) {
-      return '<section class="dash-tiles rounded-2xl bg-[#f2f4f1] p-3">' + [1, 2, 3, 4].map(function () {
+      return '<section class="dash-tiles rounded-2xl bg-[#eeede9] p-3">' + [1, 2, 3, 4].map(function () {
         return '<div class="rounded-xl bg-white p-4">' + ui.Skeleton('h-4 w-14') + ui.Skeleton('mt-4 h-7 w-12') + '</div>';
       }).join('') + '</section>';
     }
     var count = function (s) { return pots.filter(function (p) { return p.status === s; }).length; };
     return (
-      '<section aria-label="화분 상태 요약" class="dash-tiles rounded-2xl bg-[#f2f4f1] p-3">' +
+      '<section aria-label="화분 상태 요약" class="dash-tiles rounded-2xl bg-[#eeede9] p-3">' +
       ui.StatTile({ label: '건조', value: count('건조') + '개', status: '건조', action: 'dash-tile' }) +
       ui.StatTile({ label: '과습', value: count('과습') + '개', status: '과습', action: 'dash-tile' }) +
       ui.StatTile({ label: '적정', value: count('적정') + '개', status: '적정', action: 'dash-tile' }) +
@@ -92,7 +92,7 @@
       var rows = pots.map(function (p) { return { pot: p, w: GL.watering(p) }; })
         .sort(function (a, b) { return (a.w ? a.w.daysLeft : 999) - (b.w ? b.w.daysLeft : 999); });
       var ddayCls = function (w, pot) {
-        if (!w) return 'bg-[#eef0ed] text-[#5f6964]';
+        if (!w) return 'bg-[#e9e7e1] text-[#5f6964]';
         if (pot.status === '오프라인') return 'bg-offline-tint text-offline';
         if (w.daysLeft <= 0) return 'bg-[#fff0eb] text-[#a84832]';
         if (w.daysLeft <= 2) return 'bg-[#fdf1dc] text-[#7d5b22]';
@@ -100,11 +100,11 @@
       };
       body =
         '<div class="mt-4 overflow-x-auto"><table class="w-full min-w-[540px] text-left">' +
-        '<thead><tr class="border-b border-[#e5e8e4] text-[13px] text-[#6b7570]"><th class="py-2 pl-1 font-semibold">화분</th><th class="py-2 font-semibold">마지막 물주기</th><th class="py-2 font-semibold">평균 간격</th><th class="py-2 font-semibold">다음 예상 물주기</th><th class="py-2 pr-1 text-right font-semibold">남은 날</th></tr></thead><tbody>' +
+        '<thead><tr class="border-b border-[#e4e1d9] text-[13px] text-[#6b7570]"><th class="py-2 pl-1 font-semibold">화분</th><th class="py-2 font-semibold">마지막 물주기</th><th class="py-2 font-semibold">평균 간격</th><th class="py-2 font-semibold">다음 예상 물주기</th><th class="py-2 pr-1 text-right font-semibold">남은 날</th></tr></thead><tbody>' +
         rows.map(function (r) {
           var p = r.pot, w = r.w;
           return (
-            '<tr data-action="dash-select" data-id="' + p.id + '" class="cursor-pointer border-b border-[#eef0ed] last:border-0 hover:bg-[#fafbf9]">' +
+            '<tr data-action="dash-select" data-id="' + p.id + '" class="cursor-pointer border-b border-[#e9e7e1] last:border-0 hover:bg-[#faf9f7]">' +
             '<td class="py-2.5 pl-1"><span class="flex items-center gap-2"><span class="text-[15px] font-bold text-[#26322d]">' + esc(p.short || p.name) + '</span>' + ui.StatusChip(p.status) + '</span></td>' +
             '<td class="py-2.5 text-sm text-[#3f4b45]">' + (w ? w.last : '-') + '</td>' +
             '<td class="py-2.5 text-sm text-[#3f4b45]">' + (w ? w.interval : '-') + '</td>' +

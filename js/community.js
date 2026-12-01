@@ -70,11 +70,11 @@
     if (!rows.length) {
       return ui.Empty({ icon: 'people', title: list.q ? '"' + list.q + '"에 맞는 글이 없어요.' : '조건에 맞는 글이 없어요.', sub: '분류나 유형을 바꾸거나 첫 이야기를 올려 보세요.', py: 16 });
     }
-    return '<div class="divide-y divide-[#eceeeb]">' + rows.map(function (p) { return ui.PostItem({ post: p, variant: 'feed', toggleAction: 'feed-toggle', expanded: !!list.open[p.id] }); }).join('') + '</div>';
+    return '<div class="divide-y divide-[#e4e1d9]">' + rows.map(function (p) { return ui.PostItem({ post: p, variant: 'feed', toggleAction: 'feed-toggle', expanded: !!list.open[p.id] }); }).join('') + '</div>';
   }
 
   function listSkeleton() {
-    return '<div class="divide-y divide-[#eceeeb]">' + [1, 2, 3].map(function () {
+    return '<div class="divide-y divide-[#e4e1d9]">' + [1, 2, 3].map(function () {
       return '<div class="py-6 first:pt-0"><div class="flex items-center gap-3">' + ui.Skeleton('h-10 w-10 rounded-full') + '<div>' + ui.Skeleton('h-4 w-24') + ui.Skeleton('mt-2 h-3 w-32') + '</div></div>' +
         ui.Skeleton('mt-4 h-5 w-4/5') + ui.Skeleton('mt-3 h-4 w-full') + ui.Skeleton('mt-2 h-4 w-3/5') + ui.Skeleton('mt-4 h-[190px] w-full rounded-2xl') + '</div>';
     }).join('') + '</div>';
@@ -85,7 +85,7 @@
     return (
       '<label class="relative block shrink-0"><span class="sr-only">게시글 유형</span>' +
       '<span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5f6964]">' + icon('filter', 15) + '</span>' +
-      '<select data-change="community-type" class="h-11 cursor-pointer appearance-none rounded-full border border-[#d8ded9] bg-white pl-9 pr-9 text-sm font-bold text-[#334039] outline-none focus:border-brand">' +
+      '<select data-change="community-type" class="h-11 cursor-pointer appearance-none rounded-full border border-[#dbd7cc] bg-white pl-9 pr-9 text-sm font-bold text-[#334039] outline-none focus:border-brand">' +
       TYPES.map(function (t) { return '<option' + (list.type === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
       '<span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 rotate-90 text-[#5f6964]">' + icon('chevron', 14) + '</span></label>'
     );
@@ -101,7 +101,7 @@
         ['주소·연락처 같은 개인 정보는 쓰지 않아요.', '그래프는 올린 시점 값으로 고정되고 센서 번호는 공개되지 않아요.', '다른 사람의 화분 환경은 나와 다를 수 있어요.'].map(function (t) {
           return '<li class="flex gap-2"><span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-bright"></span>' + t + '</li>';
         }).join('') + '</ul>' +
-        '<p class="mt-4 border-t border-[#eceeeb] pt-3 text-[13px] text-[#5f6964]">내가 쓴 글 ' + mine + '개</p>'
+        '<p class="mt-4 border-t border-[#e4e1d9] pt-3 text-[13px] text-[#5f6964]">내가 쓴 글 ' + mine + '개</p>'
     });
     return '<aside class="hidden space-y-4 lg:sticky lg:top-6 lg:col-span-4 lg:block lg:self-start">' + write + rules + '</aside>';
   }
@@ -127,10 +127,10 @@
           '<div class="mt-4 grid items-start gap-4 lg:grid-cols-12"><section class="min-w-0 lg:col-span-8">' +
           '<div class="flex flex-col gap-2 sm:flex-row">' +
           '<label class="relative block flex-1"><span class="sr-only">글 검색</span><span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b7570]">' + icon('search', 16) + '</span>' +
-          '<input data-input="community-search" value="' + esc(list.q) + '" placeholder="제목, 내용, 식물 이름 검색" class="h-11 w-full rounded-full border border-[#d8ded9] bg-white pl-10 pr-4 text-[15px] outline-none placeholder:text-[#8a928e] focus:border-brand focus:ring-3 focus:ring-brand/10"></label>' +
+          '<input data-input="community-search" value="' + esc(list.q) + '" placeholder="제목, 내용, 식물 이름 검색" class="h-11 w-full rounded-full border border-[#dbd7cc] bg-white pl-10 pr-4 text-[15px] outline-none placeholder:text-[#8a928e] focus:border-brand focus:ring-3 focus:ring-brand/10"></label>' +
           typeSelect() + '</div>' +
           '<div class="mt-5">' + ui.SectionHead({ title: list.category === '전체' ? '전체 글' : list.category, sub: list.type === '모든 글' ? '최신순' : list.type + ' · 최신순', count: shown, loading: !loaded }) + '</div>' +
-          '<div id="community-list" class="rounded-2xl bg-white p-5 ring-1 ring-[#e5e8e4] sm:p-6">' + (loaded ? listBody() : listSkeleton()) + '</div>' +
+          '<div id="community-list" class="rounded-2xl bg-white p-5 ring-1 ring-[#e4e1d9] sm:p-6">' + (loaded ? listBody() : listSkeleton()) + '</div>' +
           '</section>' + sideCards(all) + '</div>'
       });
     }
@@ -161,7 +161,7 @@
   function detailSkeleton() {
     return (
       '<div class="mx-auto w-full max-w-[920px] px-4 pb-28 pt-5 sm:px-7 lg:pb-12 lg:pt-8">' + ui.Skeleton('h-5 w-16') +
-      '<div class="mt-5 rounded-2xl border border-[#e5e8e4] bg-white p-6">' + ui.Skeleton('h-5 w-28') + ui.Skeleton('mt-5 h-8 w-4/5') + ui.Skeleton('mt-5 h-4 w-full') + ui.Skeleton('mt-2 h-4 w-full') + ui.Skeleton('mt-2 h-4 w-2/3') +
+      '<div class="mt-5 rounded-2xl border border-[#e4e1d9] bg-white p-6">' + ui.Skeleton('h-5 w-28') + ui.Skeleton('mt-5 h-8 w-4/5') + ui.Skeleton('mt-5 h-4 w-full') + ui.Skeleton('mt-2 h-4 w-full') + ui.Skeleton('mt-2 h-4 w-2/3') +
       ui.Skeleton('mt-6 h-[220px] w-full rounded-2xl') + '</div></div>'
     );
   }
@@ -170,7 +170,7 @@
     return (
       '<li class="flex gap-3 py-4 first:pt-0 last:pb-0">' + ui.Avatar({ name: c.author }) +
       '<div class="min-w-0 flex-1"><div class="flex items-center gap-2 text-[13px]"><span class="font-bold text-[#334039]">' + esc(c.author) + '</span>' +
-      (c.mine ? '<span class="rounded bg-[#eef1ee] px-1.5 py-0.5 text-xs font-bold text-[#59665f]">나</span>' : '') +
+      (c.mine ? '<span class="rounded bg-[#e9e7e1] px-1.5 py-0.5 text-xs font-bold text-[#59665f]">나</span>' : '') +
       '<span class="text-[#6b7570]">' + esc(GL.timeAgo(c.at)) + '</span>' +
       (c.mine ? '<button data-action="comment-delete" data-pid="' + esc(p.id) + '" data-cid="' + esc(c.id) + '" class="ml-auto text-[#a0a7a3] hover:text-[#bc493f]" aria-label="댓글 삭제">' + icon('trash', 14) + '</button>' : '') + '</div>' +
       '<p class="mt-1 whitespace-pre-line text-sm leading-6 text-[#4a5750]">' + esc(c.text) + '</p></div></li>'
@@ -190,26 +190,26 @@
       var comments = p.comments || [];
       return (
         '<div class="mx-auto w-full max-w-[920px] px-4 pb-28 pt-5 sm:px-7 lg:pb-12 lg:pt-8">' + back +
-        '<article class="mt-4 rounded-2xl border border-[#e5e8e4] bg-white p-5 sm:p-7">' +
+        '<article class="mt-4 rounded-2xl border border-[#e4e1d9] bg-white p-5 sm:p-7">' +
         '<div class="flex flex-wrap items-center gap-2">' + ui.Tag({ label: p.category, tone: p.category }) +
         (p.crop ? ui.Tag({ label: p.crop }) : '') + '</div>' +
         '<h1 class="mt-3 text-[24px] font-bold leading-8 tracking-[-0.03em] text-[#18231e] sm:text-[28px] sm:leading-9">' + esc(p.title) + '</h1>' +
         '<div class="mt-4 flex items-center gap-3">' + ui.Avatar({ name: p.author, size: 'lg' }) + '<div><p class="text-sm font-bold text-[#334039]">' + esc(p.author) + '</p><p class="text-[13px] text-[#6b7570]">' + esc(GL.timeAgo(p.at)) + '</p></div>' +
-        (p.mine ? '<button data-action="post-delete" class="ml-auto flex h-9 items-center gap-1.5 rounded-full bg-[#f4f5f3] px-3 text-[13px] font-bold text-[#78827d] hover:text-[#bc493f]">' + icon('trash', 14) + '삭제</button>' : '') + '</div>' +
+        (p.mine ? '<button data-action="post-delete" class="ml-auto flex h-9 items-center gap-1.5 rounded-full bg-[#eeede9] px-3 text-[13px] font-bold text-[#78827d] hover:text-[#bc493f]">' + icon('trash', 14) + '삭제</button>' : '') + '</div>' +
         '<p class="mt-6 whitespace-pre-line text-[15px] leading-7 text-[#3c4943]">' + esc(p.body) + '</p>' +
         (p.photo ? '<img src="' + esc(p.photo) + '" alt="첨부 사진" class="mt-6 max-h-[420px] w-full rounded-2xl object-cover">' : '') +
         (p.attach ? '<div class="mt-6">' + GL.chart.snapshot(p.attach) + '</div>' : '') +
-        '<div class="mt-7 flex flex-wrap items-center gap-2 border-t border-[#eef0ed] pt-5">' +
-        '<button data-action="post-like" aria-pressed="' + !!p.liked + '" class="flex h-11 items-center gap-2 rounded-full px-5 text-sm font-bold transition ' + (p.liked ? 'bg-[#fbe9e7] text-[#bc493f]' : 'bg-[#f0f2ef] text-[#59655f] hover:bg-[#e8ebe7]') + '">' + icon('heart', 17) + '공감 ' + (p.likes || 0) + '</button>' +
+        '<div class="mt-7 flex flex-wrap items-center gap-2 border-t border-[#e9e7e1] pt-5">' +
+        '<button data-action="post-like" aria-pressed="' + !!p.liked + '" class="flex h-11 items-center gap-2 rounded-full px-5 text-sm font-bold transition ' + (p.liked ? 'bg-[#fbe9e7] text-[#bc493f]' : 'bg-[#e9e7e1] text-[#59655f] hover:bg-[#e4e1d9]') + '">' + icon('heart', 17) + '공감 ' + (p.likes || 0) + '</button>' +
         '<span class="flex h-11 items-center gap-2 rounded-full px-3 text-sm text-[#5f6964]">' + icon('comment', 17) + '댓글 ' + comments.length + '</span>' +
         '<button data-action="post-kakao" class="ml-auto flex h-11 items-center gap-2 rounded-full bg-[#FEE500] px-5 text-sm font-bold text-[#191600] hover:bg-[#f4dc00]">' + icon('share', 16) + '카카오톡 공유</button></div></article>' +
 
-        '<section class="mt-4 rounded-2xl border border-[#e5e8e4] bg-white p-5 sm:p-7"><h2 class="text-base font-bold text-[#1d2924]">댓글 ' + comments.length + '</h2>' +
+        '<section class="mt-4 rounded-2xl border border-[#e4e1d9] bg-white p-5 sm:p-7"><h2 class="text-base font-bold text-[#1d2924]">댓글 ' + comments.length + '</h2>' +
         (comments.length
-          ? '<ul class="mt-4 divide-y divide-[#f0f2ef]">' + comments.map(function (c) { return commentHtml(p, c); }).join('') + '</ul>'
-          : '<p class="mt-4 rounded-xl bg-[#f6f8f5] py-8 text-center text-sm text-[#6b7570]">첫 댓글을 남겨 보세요.</p>') +
+          ? '<ul class="mt-4 divide-y divide-[#e9e7e1]">' + comments.map(function (c) { return commentHtml(p, c); }).join('') + '</ul>'
+          : '<p class="mt-4 rounded-xl bg-[#faf9f7] py-8 text-center text-sm text-[#6b7570]">첫 댓글을 남겨 보세요.</p>') +
         '<form data-submit="comment-submit" class="mt-5 flex items-end gap-2">' +
-        '<textarea data-input="comment-draft" rows="2" required placeholder="댓글을 입력하세요" class="min-h-[52px] flex-1 resize-y rounded-xl border border-[#d8ded9] px-4 py-3 text-sm leading-6 outline-none placeholder:text-[#a0a7a3] focus:border-[#789087] focus:ring-3 focus:ring-[#789087]/10">' + esc(detail.draft) + '</textarea>' +
+        '<textarea data-input="comment-draft" rows="2" required placeholder="댓글을 입력하세요" class="min-h-[52px] flex-1 resize-y rounded-xl border border-[#dbd7cc] px-4 py-3 text-sm leading-6 outline-none placeholder:text-[#a0a7a3] focus:border-[#789087] focus:ring-3 focus:ring-[#789087]/10">' + esc(detail.draft) + '</textarea>' +
         '<button type="submit" class="h-[52px] shrink-0 rounded-xl bg-brand px-5 text-sm font-bold text-white hover:bg-brand-hover">등록</button></form></section></div>'
       );
     }
@@ -237,7 +237,7 @@
         '<div class="w-full max-w-[400px] rounded-[26px] bg-white p-7 shadow-[0_32px_100px_rgba(22,31,27,0.28)]">' +
         '<h2 id="post-delete-title" class="text-xl font-bold text-[#1d2924]">글을 삭제할까요?</h2>' +
         '<p class="mt-2 text-sm leading-6 text-[#727d77]">삭제한 글과 댓글은 되돌릴 수 없어요.</p>' +
-        '<div class="mt-6 flex justify-end gap-2"><button data-action="modal-close" class="h-11 rounded-xl bg-[#f0f2ef] px-5 text-sm font-bold text-[#536159]">취소</button>' +
+        '<div class="mt-6 flex justify-end gap-2"><button data-action="modal-close" class="h-11 rounded-xl bg-[#e9e7e1] px-5 text-sm font-bold text-[#536159]">취소</button>' +
         '<button data-action="post-delete-ok" class="h-11 rounded-xl bg-[#bc493f] px-5 text-sm font-bold text-white">삭제</button></div></div>'
     }));
   });
@@ -275,12 +275,12 @@
       '<fieldset class="mt-5"><legend class="text-sm font-bold text-[#45524b]">그래프 첨부 <span class="font-medium text-[#6b7570]">(선택)</span></legend>' +
       '<div class="mt-2 grid gap-3 sm:grid-cols-[1fr_220px]">' +
       ui.Field({ type: 'select', cls: 'mt-0', label: '식물', name: 'write-attach-pot', value: w.attachPot, options: potOptions() }) +
-      '<div><span class="mb-2 block text-sm font-bold text-[#45524b]">기간</span><div class="grid h-12 grid-cols-2 rounded-xl bg-[#eef0ed] p-1 ' + (on ? '' : 'opacity-50') + '">' +
+      '<div><span class="mb-2 block text-sm font-bold text-[#45524b]">기간</span><div class="grid h-12 grid-cols-2 rounded-xl bg-[#e9e7e1] p-1 ' + (on ? '' : 'opacity-50') + '">' +
       ['24시간', '7일'].map(function (pd) {
         return '<button type="button" data-action="write-attach-period" data-value="' + pd + '"' + (on ? '' : ' disabled') + ' class="rounded-lg text-sm font-bold transition ' + (w.attachPeriod === pd && on ? 'bg-white text-brand shadow-sm' : 'text-[#5f6964]') + '">' + pd + '</button>';
       }).join('') + '</div></div></div>' +
       '<p class="mt-2 text-[13px] leading-5 text-[#5f6964]">글을 올리는 시점의 그래프가 고정되어 붙어요. 센서 번호와 등록 코드는 공개되지 않아요.</p>' +
-      (preview ? '<div class="mt-3">' + GL.chart.snapshot(preview) + '</div>' : on ? '<p class="mt-3 rounded-xl bg-[#f6f8f5] px-4 py-3 text-sm text-[#5f6964]">이 화분은 아직 측정값이 없어 그래프를 붙일 수 없어요.</p>' : '') +
+      (preview ? '<div class="mt-3">' + GL.chart.snapshot(preview) + '</div>' : on ? '<p class="mt-3 rounded-xl bg-[#faf9f7] px-4 py-3 text-sm text-[#5f6964]">이 화분은 아직 측정값이 없어 그래프를 붙일 수 없어요.</p>' : '') +
       '</fieldset>'
     );
   }

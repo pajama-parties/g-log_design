@@ -29,7 +29,7 @@
   function noticeActions(n) {
     var h = 'h-9 px-4 text-sm';
     return (
-      (n.unread ? '<button data-action="notice-read" data-id="' + n.id + '" class="flex items-center gap-1 rounded-lg border border-[#d8ded9] bg-white font-bold text-[#46524c] hover:bg-[#f4f6f3] ' + h + '">' + icon('check', 14) + '읽음</button>' : '') +
+      (n.unread ? '<button data-action="notice-read" data-id="' + n.id + '" class="flex items-center gap-1 rounded-lg border border-[#dbd7cc] bg-white font-bold text-[#46524c] hover:bg-[#eeede9] ' + h + '">' + icon('check', 14) + '읽음</button>' : '') +
       '<button data-action="notice-open" data-id="' + n.id + '" class="flex items-center gap-1 rounded-lg bg-brand font-bold text-white hover:bg-brand-hover ' + h + '">화분 보기' + icon('chevron', 13) + '</button>'
     );
   }
@@ -41,7 +41,7 @@
       '<div class="flex items-start gap-2"><div class="flex min-w-0 flex-1 flex-wrap items-center gap-2">' + ui.ToneChip(n.tone) + '<span class="text-sm font-semibold text-[#4b5751]">' + esc(n.pot) + '</span>' +
       (n.unread ? '<span class="flex items-center gap-1 text-[13px] font-bold text-[#bc493f]"><span class="h-2 w-2 rounded-full bg-[#bc493f]"></span>안 읽음</span>' : '') + '</div>' +
       '<span class="shrink-0 pt-0.5 text-[13px] text-[#6b7570]">' + esc(n.time) + '</span>' +
-      '<button data-action="notice-remove" data-id="' + n.id + '" aria-label="알림 삭제" class="-mr-2 -mt-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#8a928e] hover:bg-[#f0f2ef]">' + icon('close', 15) + '</button></div>' +
+      '<button data-action="notice-remove" data-id="' + n.id + '" aria-label="알림 삭제" class="-mr-2 -mt-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#8a928e] hover:bg-[#e9e7e1]">' + icon('close', 15) + '</button></div>' +
       '<h3 class="mt-2 text-base tracking-[-0.02em] text-[#1d2924] ' + (n.unread ? 'font-bold' : 'font-semibold') + '">' + esc(n.title) + '</h3>' +
       '<p class="mt-1 text-[15px] leading-6 text-[#4f5b55]">' + esc(n.body) + '</p>' +
       '<div class="mt-4 flex justify-end gap-2">' + noticeActions(n) + '</div>' +
@@ -73,7 +73,7 @@
             };
           })
         }) +
-        '<div class="mt-5 rounded-xl bg-[#f4f7f4] px-4 py-3 text-[13px] leading-5 text-[#6d7a73]">방해 금지 시간(밤 10시–오전 7시)에는 알림이 쌓이고, 아침에 한 번에 보여드려요.</div>' +
+        '<div class="mt-5 rounded-xl bg-[#eeede9] px-4 py-3 text-[13px] leading-5 text-[#6d7a73]">방해 금지 시간(밤 10시–오전 7시)에는 알림이 쌓이고, 아침에 한 번에 보여드려요.</div>' +
         '<button data-action="notice-settings-account" class="mt-4 w-fit text-[13px] font-bold text-brand-ink hover:underline">계정에서 알림 받는 방법 바꾸기</button>' +
         '</div>'
     });
@@ -99,7 +99,7 @@
           return ui.BarRow({ label: t[0], value: sum(t[1]), max: all, valueLabel: sum(t[1]) + '건', color: t[2] });
         }).join('') + '</ul>' +
         ui.List({
-          cls: 'mt-5 border-t border-[#eceeeb]',
+          cls: 'mt-5 border-t border-[#e4e1d9]',
           rows: rows.map(function (r, i) {
             return { icon: 'plant', tint: POT_TINTS[i % POT_TINTS.length], label: esc(r.pot), labelCls: 'truncate text-sm text-[#334039]', value: total(r) + '건', valueCls: 'text-sm font-bold text-[#1d2924]', pad: 'py-3' };
           })

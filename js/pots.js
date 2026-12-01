@@ -45,10 +45,10 @@
           '<strong class="text-[36px] leading-none tracking-[-0.05em] ' + (offline ? 'text-[#9ba29e]' : 'text-[#17211d]') + '">' + pot.value + '<span class="ml-0.5 text-sm font-semibold">%</span></strong></div>') +
       '<p class="pb-1 text-right text-[13px] leading-5 text-[#5f6964]">' + esc(pot.received) + '</p></div>' +
       (waiting ? '' :
-        '<div class="relative mt-5 h-2 rounded-full bg-[#e8ebe8]"><span class="absolute inset-y-0 rounded-full bg-brand-mint" style="left:' + (pot.range ? pot.range[0] : 35) + '%;right:' + (100 - (pot.range ? pot.range[1] : 80)) + '%"></span>' +
+        '<div class="relative mt-5 h-2 rounded-full bg-[#e4e1d9]"><span class="absolute inset-y-0 rounded-full bg-brand-mint" style="left:' + (pot.range ? pot.range[0] : 35) + '%;right:' + (100 - (pot.range ? pot.range[1] : 80)) + '%"></span>' +
         '<span class="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm ' + (offline ? 'bg-offline' : 'bg-brand') + '" style="left:' + pos + '%"></span></div>') +
-      '<div class="' + (waiting ? 'mt-5' : 'mt-4') + ' rounded-lg bg-[#f6f7f5] px-3 py-2">' + sparkBlock(pot) + '</div>' +
-      '<div class="mt-4 flex items-center justify-between border-t border-[#edf0ec] pt-3"><span class="text-[13px] font-semibold text-[#5f6964]">최근 24시간</span>' +
+      '<div class="' + (waiting ? 'mt-5' : 'mt-4') + ' rounded-lg bg-[#faf9f7] px-3 py-2">' + sparkBlock(pot) + '</div>' +
+      '<div class="mt-4 flex items-center justify-between border-t border-[#e4e1d9] pt-3"><span class="text-[13px] font-semibold text-[#5f6964]">최근 24시간</span>' +
       '<span class="flex items-center gap-1 text-sm font-semibold text-[#40544b]">상세 보기 ' + icon('chevron', 13) + '</span></div></button>'
     );
   }
@@ -67,7 +67,7 @@
     var online = list.filter(function (p) { return p.status !== '오프라인' && p.status !== '수집 대기'; }).length;
     var anyOpen = list.some(function (p) { return state.open[p.id]; });
     return (
-      '<aside class="rounded-2xl bg-[#f2f4f1] p-3 lg:sticky lg:top-6 lg:self-start"><div class="rounded-xl bg-brand p-5 text-white">' +
+      '<aside class="rounded-2xl bg-[#eeede9] p-3 lg:sticky lg:top-6 lg:self-start"><div class="rounded-xl bg-brand p-5 text-white">' +
       '<div class="flex items-start justify-between gap-3"><div><p class="text-sm font-semibold text-white/75">센서 연결 현황</p><h2 class="mt-1 text-lg font-bold">데이터 수집 상태</h2></div>' +
       '<span class="whitespace-nowrap rounded-full bg-white/15 px-3 py-1.5 text-[13px] font-bold">' + online + ' / ' + list.length + ' 수신 중</span></div>' +
       '<div class="mt-5 h-2 overflow-hidden rounded-full bg-white/20"><div class="h-full rounded-full bg-brand-mint transition-all" style="width:' + (online / Math.max(1, list.length)) * 100 + '%"></div></div>' +
@@ -86,7 +86,7 @@
           '<span class="mt-0.5 block truncate text-[13px] text-[#5f6964]">' + esc(p.received) + '</span></span>' + ui.StatusChip(p.status) +
           '<span class="shrink-0 text-[#7a847f] transition-transform ' + (open ? '-rotate-90' : 'rotate-90') + '">' + icon('chevron', 15) + '</span></button>' +
           (open
-            ? '<div class="border-t border-[#eef0ed] px-4 pb-4 pt-3"><dl class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">' +
+            ? '<div class="border-t border-[#e9e7e1] px-4 pb-4 pt-3"><dl class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">' +
               '<dt class="text-[#5f6964]">센서 번호</dt><dd class="text-right font-bold text-[#334039]">' + esc(p.sensorId) + '</dd>' +
               '<dt class="text-[#5f6964]">측정 주기</dt><dd class="text-right font-bold text-[#334039]">1시간</dd>' +
               '<dt class="text-[#5f6964]">빠진 측정값</dt><dd class="text-right font-bold ' + (missing === '0%' ? 'text-[#334039]' : 'text-offline') + '">' + missing + '</dd>' +
@@ -123,15 +123,15 @@
         '설정이 끝나면 휴대폰을 원래 사용하던 와이파이에 다시 연결하세요.'
       ];
       body =
-        '<div class="mt-6"><div class="rounded-2xl bg-[#f2f4f1] p-5 text-center"><p class="text-[13px] font-semibold text-[#5f6964]">일회용 등록 코드</p>' +
+        '<div class="mt-6"><div class="rounded-2xl bg-[#eeede9] p-5 text-center"><p class="text-[13px] font-semibold text-[#5f6964]">일회용 등록 코드</p>' +
         '<p class="mt-2 font-mono text-[30px] font-bold tracking-[0.12em] text-brand-hover">' + esc(a.code) + '</p>' +
         '<p class="mt-2 text-[13px] text-[#5f6964]">남은 시간 <span id="add-countdown">' + mm + ':' + ss + '</span></p></div>' +
         '<ol class="mt-6 space-y-4">' + steps.map(function (t, i) {
           return '<li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-[13px] font-bold text-white">' + (i + 1) + '</span>' +
             '<p class="pt-0.5 text-sm leading-6 text-[#4e5a54]">' + esc(t) + '</p></li>';
         }).join('') + '</ol>' +
-        '<div class="mt-6 rounded-xl border border-[#e1e5e1] bg-[#fafbf9] px-4 py-3 text-[13px] leading-5 text-[#68736d]">센서는 2.4GHz 와이파이에서만 연결할 수 있어요. 5GHz 네트워크는 사용할 수 없습니다.</div>' +
-        '<div class="mt-5 flex items-center justify-center gap-3 rounded-xl px-4 py-4 text-sm font-bold ' + (a.connected ? 'bg-brand-tint text-brand-ink' : 'bg-[#f2f4f1] text-[#536159]') + '">' +
+        '<div class="mt-6 rounded-xl border border-[#dfdbd1] bg-[#faf9f7] px-4 py-3 text-[13px] leading-5 text-[#68736d]">센서는 2.4GHz 와이파이에서만 연결할 수 있어요. 5GHz 네트워크는 사용할 수 없습니다.</div>' +
+        '<div class="mt-5 flex items-center justify-center gap-3 rounded-xl px-4 py-4 text-sm font-bold ' + (a.connected ? 'bg-brand-tint text-brand-ink' : 'bg-[#eeede9] text-[#536159]') + '">' +
         (a.connected ? icon('check', 19) : '<span class="h-4 w-4 animate-spin rounded-full border-2 border-[#b8c1bc] border-t-brand"></span>') +
         (a.connected ? '연결됐어요' : '센서를 기다리고 있어요') + '</div>' +
         (a.connected ? '<button data-action="modal-close" class="mt-4 flex h-12 w-full items-center justify-center rounded-xl bg-brand text-sm font-bold text-white">내 화분에서 확인하기</button>' : '') + '</div>';
@@ -218,8 +218,8 @@
       FILTERS.forEach(function (f) { counts[f] = f === '전체' ? list.length : list.filter(function (p) { return p.status === f; }).length; });
 
       var addCard =
-        '<button data-action="pots-add" class="flex min-h-[304px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#d9dfda] bg-[#fafbf9] p-6 text-[#718078] transition hover:border-[#9eaaa3] hover:bg-[#f5f7f4]">' +
-        '<span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#edf1ed] text-[#40554b]">' + icon('plus', 22) + '</span>' +
+        '<button data-action="pots-add" class="flex min-h-[304px] flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#dbd7cc] bg-[#faf9f7] p-6 text-[#718078] transition hover:border-[#9eaaa3] hover:bg-[#eeede9]">' +
+        '<span class="flex h-12 w-12 items-center justify-center rounded-full bg-[#e9e7e1] text-[#40554b]">' + icon('plus', 22) + '</span>' +
         '<span class="mt-4 text-sm font-bold text-[#425149]">화분 추가</span><span class="mt-1 text-[13px] text-[#6b7570]">새 센서를 연결해 보세요.</span></button>';
 
       var cards = loading
@@ -227,7 +227,7 @@
         : visible.map(potCard).join('') + (state.filter === '전체' ? addCard : '');
 
       var panel = loading
-        ? '<aside class="rounded-2xl bg-[#f2f4f1] p-4">' + ui.Skeleton('h-32 w-full rounded-xl') + '<div class="mt-3 space-y-2">' +
+        ? '<aside class="rounded-2xl bg-[#eeede9] p-4">' + ui.Skeleton('h-32 w-full rounded-xl') + '<div class="mt-3 space-y-2">' +
           [1, 2, 3, 4].map(function () { return ui.Skeleton('h-16 w-full rounded-xl'); }).join('') + '</div></aside>'
         : statusPanel(list);
 
@@ -240,7 +240,7 @@
           '<div class="mt-6">' + ui.FilterChips({ items: FILTERS, value: state.filter, action: 'pots-filter', counts: loading ? {} : counts }) + '</div>' +
           '<div class="mt-4 grid items-start gap-4 lg:grid-cols-12"><section class="lg:col-span-8">' +
           /* 화분 카드는 회색 틀 하나에 모으고, 큰 화면에서는 창 높이에 맞춰 고정되고 틀 안에서만 스크롤돼요 (data-fit-height, .pots-scroll) */
-          '<div class="rounded-2xl bg-[#f2f4f1] p-3">' +
+          '<div class="rounded-2xl bg-[#eeede9] p-3">' +
           (!loading && visible.length === 0
             ? '<div class="rounded-xl bg-white">' + ui.Empty({ title: '해당 상태의 화분이 없어요.', py: 16 }) + '</div>'
             : '<div data-fit-height="60" class="advice-scroll pots-scroll grid gap-3 sm:grid-cols-2">' + cards + '</div>') +

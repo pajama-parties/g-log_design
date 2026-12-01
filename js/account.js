@@ -39,9 +39,9 @@
       if (s.editing) {
         profileTop =
           '<form class="flex gap-2" data-submit="acc-save-name"><input value="' + esc(s.draft) + '" data-input="acc-draft" autofocus maxlength="12" aria-label="이름" ' +
-          'class="h-11 min-w-0 flex-1 rounded-xl border border-[#dfe4df] px-4 text-sm outline-none focus:border-[#71847a] focus:ring-3 focus:ring-[#71847a]/10">' +
+          'class="h-11 min-w-0 flex-1 rounded-xl border border-[#dbd7cc] px-4 text-sm outline-none focus:border-[#71847a] focus:ring-3 focus:ring-[#71847a]/10">' +
           '<button type="submit" class="h-11 rounded-xl bg-brand px-4 text-[13px] font-bold text-white">저장</button>' +
-          '<button type="button" data-action="acc-cancel" class="h-11 rounded-xl bg-[#f0f2ef] px-4 text-[13px] font-bold text-[#536159]">취소</button></form>';
+          '<button type="button" data-action="acc-cancel" class="h-11 rounded-xl bg-[#e9e7e1] px-4 text-[13px] font-bold text-[#536159]">취소</button></form>';
       } else {
         profileTop =
           '<h2 class="truncate text-[22px] font-bold tracking-[-0.04em] text-[#1d2924]">' + esc(u.name) + '</h2>' +
@@ -52,9 +52,9 @@
         body:
           '<div class="flex items-center gap-4">' + ui.Avatar({ name: u.name, size: 'xl' }) +
           '<div class="min-w-0 flex-1">' + profileTop + '</div>' +
-          (s.editing ? '' : '<button data-action="acc-edit" class="h-10 shrink-0 rounded-full border border-[#dfe4df] px-4 text-[13px] font-bold text-[#45534c]">이름 바꾸기</button>') + '</div>' +
+          (s.editing ? '' : '<button data-action="acc-edit" class="h-10 shrink-0 rounded-full border border-[#dbd7cc] px-4 text-[13px] font-bold text-[#45534c]">이름 바꾸기</button>') + '</div>' +
           (s.saved ? '<p class="mt-4 flex items-center gap-2 rounded-xl bg-brand-tint px-4 py-3 text-[13px] font-bold text-brand-ink">' + icon('check', 15) + '이름을 바꿨어요.</p>' : '') +
-          '<div class="mt-6 grid grid-cols-3 gap-3 border-t border-[#edf0ec] pt-5">' +
+          '<div class="mt-6 grid grid-cols-3 gap-3 border-t border-[#e4e1d9] pt-5">' +
           [['내 화분', u.potCount + '개'], ['연결된 센서', u.sensorOnline + ' / ' + u.sensorTotal], ['기록한 기간', u.recordedDays + '일']].map(function (r) {
             return ui.Stat({ label: r[0], value: r[1] });
           }).join('') + '</div>'
@@ -75,7 +75,7 @@
         body:
           '<h2 class="text-lg font-bold text-[#1d2924]">내 활동</h2>' +
           ui.List({ cls: 'mt-3', rows: [{ label: '연결일', value: esc(u.connectedAt || '-') }, { label: '등록한 식물', value: (u.potCount || 0) + '개' }] }) +
-          '<div class="mt-5 flex items-center justify-between border-t border-[#eceeeb] pt-5"><p class="text-sm font-bold text-[#59655f]">커뮤니티 활동</p>' +
+          '<div class="mt-5 flex items-center justify-between border-t border-[#e4e1d9] pt-5"><p class="text-sm font-bold text-[#59655f]">커뮤니티 활동</p>' +
           '<button data-action="acc-community" class="flex items-center gap-1 text-sm font-bold text-brand-ink">커뮤니티' + icon('chevron', 14) + '</button></div>' +
           ui.List({ cls: 'mt-2', rows: [activity('posts', 'pencil', '내가 쓴 글', myPosts), activity('comments', 'comment', '내 댓글', myComments), activity('liked', 'heart', '공감한 글', liked)] })
       });
@@ -103,7 +103,7 @@
           '<div class="mt-3 flex gap-2"><button data-action="acc-delete-cancel" class="h-10 flex-1 rounded-xl bg-white text-[13px] font-bold text-[#536159]">취소</button>' +
           '<button id="acc-delete-btn" data-action="acc-delete" ' + (s.confirmText !== '삭제' ? 'disabled' : '') + ' class="h-10 flex-1 rounded-xl bg-[#a84832] text-[13px] font-bold text-white disabled:opacity-40">서비스 탈퇴</button></div></div>';
 
-      var pill = function (action, label, color) { return '<button data-action="' + action + '" class="h-9 rounded-full bg-[#eef0ed] px-4 text-sm font-bold ' + color + '">' + label + '</button>'; };
+      var pill = function (action, label, color) { return '<button data-action="' + action + '" class="h-9 rounded-full bg-[#e9e7e1] px-4 text-sm font-bold ' + color + '">' + label + '</button>'; };
       var manage = ui.Card({
         body:
           '<h2 class="text-lg font-bold text-[#1d2924]">로그아웃과 연결 해제</h2>' +
@@ -190,7 +190,7 @@
     var main = kind === 'comments'
       ? '<p class="text-[15px] font-semibold leading-6 text-[#2f3b35]">' + esc(it.comment.text) + '</p>'
       : '<div class="flex items-center gap-2">' + ui.Tag({ label: p.category, tone: p.category }) + '<p class="min-w-0 flex-1 truncate text-[15px] font-bold text-[#1d2924]">' + esc(p.title) + '</p></div>';
-    return '<li><button data-action="acc-activity-open" data-id="' + esc(p.id) + '" class="flex w-full items-center gap-3 rounded-xl p-3.5 text-left hover:bg-[#f5f7f4]">' +
+    return '<li><button data-action="acc-activity-open" data-id="' + esc(p.id) + '" class="flex w-full items-center gap-3 rounded-xl p-3.5 text-left hover:bg-[#eeede9]">' +
       '<div class="min-w-0 flex-1">' + main + meta + '</div><span class="shrink-0 text-[#b0b7b3]">' + icon('chevron', 15) + '</span></button></li>';
   }
 
@@ -204,8 +204,8 @@
         '<div class="flex items-start justify-between gap-4"><div><p class="text-[13px] font-semibold text-[#5f6964]">커뮤니티 활동</p>' +
         '<h2 id="acc-activity-title" class="mt-1 text-xl font-bold text-[#1d2924]">' + conf.title + ' <span class="text-brand">' + items.length + '</span></h2></div>' + ui.ModalClose() + '</div>' +
         (items.length
-          ? '<ul class="advice-scroll activity-list mt-4 flex-1 divide-y divide-[#eceeeb] overflow-y-auto">' + items.map(function (it) { return activityRow(kind, it); }).join('') + '</ul>'
-          : '<p class="mt-6 rounded-xl bg-[#f5f7f4] px-4 py-8 text-center text-sm font-semibold text-[#5f6964]">' + conf.empty + '</p>') +
+          ? '<ul class="advice-scroll activity-list mt-4 flex-1 divide-y divide-[#e4e1d9] overflow-y-auto">' + items.map(function (it) { return activityRow(kind, it); }).join('') + '</ul>'
+          : '<p class="mt-6 rounded-xl bg-[#eeede9] px-4 py-8 text-center text-sm font-semibold text-[#5f6964]">' + conf.empty + '</p>') +
         '</div>'
     });
   }

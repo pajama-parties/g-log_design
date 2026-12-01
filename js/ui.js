@@ -66,12 +66,12 @@
   ui.Card = function (o) {
     if (o.bodies) {
       return (
-        '<section class="space-y-3 rounded-2xl bg-[#f2f4f1] p-3 ' + (o.cls || '') + '">' +
+        '<section class="space-y-3 rounded-2xl bg-[#eeede9] p-3 ' + (o.cls || '') + '">' +
         o.bodies.map(function (b) { return '<div class="rounded-xl bg-white p-5 ' + (o.innerCls || '') + '">' + b + '</div>'; }).join('') + '</section>'
       );
     }
     return (
-      '<section class="rounded-2xl bg-[#f2f4f1] p-3 ' + (o.cls || '') + '">' +
+      '<section class="rounded-2xl bg-[#eeede9] p-3 ' + (o.cls || '') + '">' +
       '<div class="h-full rounded-xl bg-white p-5 ' + (o.innerCls || '') + '">' + o.body + '</div></section>'
     );
   };
@@ -83,8 +83,8 @@
       '<p class="flex items-center gap-1.5 px-1 pb-3 text-sm font-bold text-[#3f4b45]">' + o.label +
       (o.count != null ? '<span class="text-[13px] font-semibold text-[#6b7570]">' + o.count + '</span>' : '') + '</p>';
     return (
-      '<div class="rounded-2xl bg-[#f2f4f1] p-3 ' + (o.cls || '') + '">' + label +
-      '<div class="divide-y divide-[#eef0ed] overflow-hidden rounded-xl bg-white">' + [].concat(o.items || []).join('') + '</div></div>'
+      '<div class="rounded-2xl bg-[#eeede9] p-3 ' + (o.cls || '') + '">' + label +
+      '<div class="divide-y divide-[#e9e7e1] overflow-hidden rounded-xl bg-white">' + [].concat(o.items || []).join('') + '</div></div>'
     );
   };
 
@@ -94,7 +94,7 @@
     return (
       '<button type="button" role="switch" aria-checked="' + on + '" aria-label="' + esc(o.label) + '" ' +
       'data-action="' + o.action + '" data-key="' + esc(o.key || '') + '" ' +
-      'class="relative h-6 w-11 shrink-0 rounded-full transition-colors ' + (on ? 'bg-brand' : 'bg-[#d5dbd6]') + '">' +
+      'class="relative h-6 w-11 shrink-0 rounded-full transition-colors ' + (on ? 'bg-brand' : 'bg-[#dbd7cc]') + '">' +
       '<span class="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ' + (on ? 'left-[22px]' : 'left-0.5') + '"></span></button>'
     );
   };
@@ -138,8 +138,8 @@
   ui.POT_ICONS = [
     ['plant', '식물'], ['pot', '화분'], ['leaf', '잎'], ['flower', '꽃'], ['cactus', '선인장'], ['tree', '나무'], ['drop', '물방울']
   ];
-  ui.POT_COLORS = ['#2b8555', '#45a874', '#8a6f43', '#c27a3a', '#b85c5c', '#607b93', '#7a6a9e', '#8b6e76'];
-  ui.DEFAULT_VISUAL = { icon: 'plant', color: '#2b8555', photo: null };
+  ui.POT_COLORS = ['#2b6431', '#588157', '#8a6f43', '#c27a3a', '#b85c5c', '#607b93', '#7a6a9e', '#8b6e76'];
+  ui.DEFAULT_VISUAL = { icon: 'plant', color: '#2b6431', photo: null };
   /* 저장된 꾸미기 값. 없으면 null (목록에서는 상태 색 아이콘을 대신 보여줘요) */
   GL.potVisual = function (id) { return (GL.store.visuals && GL.store.visuals[id]) || null; };
 
@@ -166,14 +166,14 @@
         var tint = on && o.tintSelected;
         return '<button type="button" data-action="' + o.iconAction + '" data-value="' + it[0] + '" aria-label="' + it[1] + ' 아이콘" aria-pressed="' + on + '" title="' + it[1] + '" ' +
           'class="flex h-12 w-12 items-center justify-center rounded-xl border transition ' +
-          (tint ? 'text-white' : on ? 'border-brand bg-[#eef3ef] text-brand' : 'border-[#e2e6e2] text-[#748079] hover:bg-[#f4f6f3]') + '"' +
+          (tint ? 'text-white' : on ? 'border-brand bg-[#e9e7e1] text-brand' : 'border-[#dfdbd1] text-[#748079] hover:bg-[#eeede9]') + '"' +
           (tint ? ' style="background-color:' + esc(v.color) + ';border-color:' + esc(v.color) + '"' : '') + '>' + icon(it[0], 22) + '</button>';
       }).join('') + '</div></div>' +
       '<div class="mt-5"><p class="text-[13px] font-bold text-[#526059]">배경색</p><div class="mt-3 flex flex-wrap gap-3">' +
       ui.POT_COLORS.map(function (c) {
         var on = v.color === c && !v.photo;
         return '<button type="button" data-action="' + o.colorAction + '" data-value="' + c + '" aria-label="배경색 ' + c + '" aria-pressed="' + on + '" ' +
-          'class="h-9 w-9 rounded-full border-4 border-white shadow-sm ring-2 ' + (on ? 'ring-brand' : 'ring-[#e4e8e4]') + '" style="background-color:' + c + '"></button>';
+          'class="h-9 w-9 rounded-full border-4 border-white shadow-sm ring-2 ' + (on ? 'ring-brand' : 'ring-[#e4e1d9]') + '" style="background-color:' + c + '"></button>';
       }).join('') + '</div></div>'
     );
   };
@@ -198,7 +198,7 @@
         return (
           '<button data-action="' + o.action + '" data-value="' + esc(item) + '" ' +
           'class="whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold transition ' +
-          (on ? 'bg-brand text-white' : 'bg-[#eef0ed] text-[#66716b] hover:bg-[#e5e9e5]') + '">' + esc(item) + count + '</button>'
+          (on ? 'bg-brand text-white' : 'bg-[#e9e7e1] text-[#66716b] hover:bg-[#e4e1d9]') + '">' + esc(item) + count + '</button>'
         );
       }).join('') +
       '</div>'
@@ -210,7 +210,7 @@
   ui.Tabs = function (o) {
     var gray = o.variant === 'gray';
     return (
-      '<div class="flex rounded-lg p-1 ' + (gray ? 'bg-[#f0f2ef]' : 'bg-white') + '">' +
+      '<div class="flex rounded-lg p-1 ' + (gray ? 'bg-[#e9e7e1]' : 'bg-white') + '">' +
       o.items.map(function (item) {
         var on = o.value === item;
         var cls = gray
@@ -245,7 +245,7 @@
      { title, sub, count(숫자 또는 글자), unit('개'), loading, rightHtml } */
   ui.SectionHead = function (o) {
     var right = o.loading ? ui.Skeleton('h-6 w-12 rounded-full')
-      : o.count != null ? '<span class="shrink-0 rounded-full bg-[#eef0ed] px-3 py-1 text-[13px] font-bold text-[#46524c]">' + esc(o.count) + (o.unit == null ? '개' : o.unit) + '</span>' : '';
+      : o.count != null ? '<span class="shrink-0 rounded-full bg-[#e9e7e1] px-3 py-1 text-[13px] font-bold text-[#46524c]">' + esc(o.count) + (o.unit == null ? '개' : o.unit) + '</span>' : '';
     return (
       '<div class="mb-3 flex items-end justify-between gap-3"><div class="min-w-0"><h2 class="text-lg font-bold text-[#1d2924]">' + esc(o.title) + '</h2>' +
       (o.sub ? '<p class="mt-0.5 text-sm text-[#5f6964]">' + esc(o.sub) + '</p>' : '') + '</div>' +
@@ -265,7 +265,7 @@
   /* 진한 초록 버튼 (제목 오른쪽 등) */
   ui.PrimaryButton = function (o) {
     return (
-      '<button data-action="' + o.action + '"' + (o.disabled ? ' disabled' : '') + ' class="flex h-11 w-fit items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-hover disabled:bg-[#d5dbd6] disabled:text-white/80">' +
+      '<button data-action="' + o.action + '"' + (o.disabled ? ' disabled' : '') + ' class="flex h-11 w-fit items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-hover disabled:bg-[#dbd7cc] disabled:text-white/80">' +
       (o.iconHtml || '') + o.label + '</button>'
     );
   };
@@ -274,13 +274,13 @@
   /* 보조 버튼: PrimaryButton과 같은 크기, 흰 바탕 + 테두리 */
   ui.SecondaryButton = function (o) {
     return (
-      '<button data-action="' + o.action + '"' + (o.disabled ? ' disabled' : '') + ' class="flex h-11 w-fit items-center gap-2 rounded-xl border border-[#d8ded9] bg-white px-4 text-sm font-bold text-[#3f4b45] transition hover:bg-[#f4f6f3]">' +
+      '<button data-action="' + o.action + '"' + (o.disabled ? ' disabled' : '') + ' class="flex h-11 w-fit items-center gap-2 rounded-xl border border-[#dbd7cc] bg-white px-4 text-sm font-bold text-[#3f4b45] transition hover:bg-[#eeede9]">' +
       (o.iconHtml || '') + o.label + '</button>'
     );
   };
   ui.Empty = function (o) {
     return (
-      '<div class="rounded-2xl bg-[#f2f4f1] py-' + (o.py || 20) + ' text-center">' +
+      '<div class="rounded-2xl bg-[#eeede9] py-' + (o.py || 20) + ' text-center">' +
       (o.icon ? '<span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#40554b]">' + icon(o.icon, 22) + '</span>' : '') +
       '<p class="' + (o.icon ? 'mt-4 ' : '') + 'text-sm font-semibold text-[#5f6b64]">' + esc(o.title) + '</p>' +
       (o.sub ? '<p class="mt-1 text-[13px] text-[#6b7570]">' + esc(o.sub) + '</p>' : '') + '</div>'
@@ -293,7 +293,7 @@
       '<label class="block"><span class="mb-2 block text-[13px] font-bold text-[#4c5952]">' + o.label + '</span>' +
       '<input value="' + esc(o.value || '') + '" data-input="' + o.input + '" placeholder="' + esc(o.placeholder || '') + '"' +
       (o.required ? ' required' : '') + (o.autofocus ? ' autofocus' : '') +
-      ' class="h-12 w-full rounded-xl border border-[#dfe4df] px-4 text-sm outline-none placeholder:text-[#a3aaa6] focus:border-[#71847a] focus:ring-3 focus:ring-[#71847a]/10"></label>'
+      ' class="h-12 w-full rounded-xl border border-[#dbd7cc] px-4 text-sm outline-none placeholder:text-[#a3aaa6] focus:border-[#71847a] focus:ring-3 focus:ring-[#71847a]/10"></label>'
     );
   };
 
@@ -310,7 +310,7 @@
   /* ---------- 작은 라벨 ----------
      { label, tone: 'neutral'|'질문'|'기록 공유'|'팁' (또는 직접 쓴 색 클래스) } */
   var TAG_TONE = {
-    neutral: 'bg-[#eef1ee] font-semibold text-[#59665f]',
+    neutral: 'bg-[#e9e7e1] font-semibold text-[#59665f]',
     '질문': 'bg-[#fdf1dc] font-bold text-[#8a672e]',
     '기록 공유': 'bg-brand-tint font-bold text-brand-ink',
     '팁': 'bg-[#e6eef7] font-bold text-[#446b93]'
@@ -342,7 +342,7 @@
 
   /* 목록: { rows: [ListRow 옵션...], divide(기본 true), cls } */
   ui.List = function (o) {
-    return '<ul class="' + (o.divide === false ? '' : 'divide-y divide-[#eceeeb] ') + (o.cls || '') + '">' + o.rows.map(ui.ListRow).join('') + '</ul>';
+    return '<ul class="' + (o.divide === false ? '' : 'divide-y divide-[#e4e1d9] ') + (o.cls || '') + '">' + o.rows.map(ui.ListRow).join('') + '</ul>';
   };
 
   /* ---------- 접고 펼 수 있는 카드 ----------
@@ -352,7 +352,7 @@
       '<button type="button" data-action="' + o.action + '" aria-expanded="' + !!o.open + '" class="flex w-full items-center justify-between gap-3 text-left">' +
       '<span><span class="block text-lg font-bold text-[#1d2924]">' + esc(o.title) + '</span>' +
       (o.open && o.sub ? '<span class="mt-1 block text-[13px] font-normal text-[#6b7570]">' + esc(o.sub) + '</span>' : '') + '</span>' +
-      '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f0f2ef] text-[#59655f] transition-transform ' + (o.open ? 'rotate-90' : '') + '">' + icon('chevron', 16) + '</span></button>';
+      '<span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e9e7e1] text-[#59655f] transition-transform ' + (o.open ? 'rotate-90' : '') + '">' + icon('chevron', 16) + '</span></button>';
     return ui.Card({ body: head + (o.open ? o.body : '') });
   };
 
@@ -363,7 +363,7 @@
     var pct = o.max ? Math.round((o.value / o.max) * 100) : 0;
     return (
       '<li class="grid items-center gap-3 text-sm ' + (BAR_COLS[o.labelWidth] || BAR_COLS[64]) + '"><span class="text-[#3c4943]">' + esc(o.label) + '</span>' +
-      '<span class="h-2 overflow-hidden rounded-full bg-[#efefef]"><span class="block h-full rounded-full" style="width:' + pct + '%;background:' + (o.color || '#3a9a67') + '"></span></span>' +
+      '<span class="h-2 overflow-hidden rounded-full bg-[#e9e7e1]"><span class="block h-full rounded-full" style="width:' + pct + '%;background:' + (o.color || '#588157') + '"></span></span>' +
       '<span class="text-right font-bold text-[#1d2924]">' + esc(o.valueLabel != null ? o.valueLabel : o.value) + '</span></li>'
     );
   };
@@ -410,7 +410,7 @@
     return (
       '<button data-action="' + (o.action || 'dash-select') + '" data-id="' + pot.id + '" aria-pressed="' + !!active + '" ' +
       'class="pot-pick flex min-w-0 flex-col justify-between rounded-xl border p-3 text-left transition ' +
-      (active ? 'border-brand bg-brand text-white shadow-md' : 'border-[#e3e7e2] bg-white hover:border-brand-bright') + '">' +
+      (active ? 'border-brand bg-brand text-white shadow-md' : 'border-[#dfdbd1] bg-white hover:border-brand-bright') + '">' +
       '<span class="flex w-full items-center gap-2"><span class="h-2.5 w-2.5 shrink-0 rounded-full ' + dot + (active ? ' ring-2 ring-white' : '') + '" aria-hidden="true"></span>' +
       '<span class="min-w-0 truncate text-sm font-bold ' + (active ? 'text-white' : 'text-[#1d2924]') + '">' + esc(pot.short || pot.name) + '</span>' +
       '<span class="ml-auto shrink-0 text-xs ' + (active ? 'text-white/80' : offline ? 'text-offline' : 'text-[#5f6964]') + '">' + esc(pot.status) + '</span></span>' +
@@ -446,19 +446,19 @@
         // 접힌 사이드바: 아이콘만 보이고, 이름은 마우스를 올리면(title) / 화면 읽기 프로그램(aria-label)으로 알려줘요
         return (
           '<a href="#' + m.path + '"' + (on ? ' aria-current="page"' : '') + ' title="' + esc(m.label) + '" aria-label="' + esc(m.label) + (n ? ', 안 읽은 알림 ' + n + '개' : '') + '" class="side-link relative mx-auto flex h-12 w-12 items-center justify-center rounded-xl transition ' +
-          (on ? 'bg-brand-tint text-brand' : 'text-[#7a847f] hover:bg-[#f0f3ef] hover:text-[#1d2924]') + '">' + icon(m.icon, 20) +
+          (on ? 'bg-brand-tint text-brand' : 'text-[#7a847f] hover:bg-[#eeede9] hover:text-[#1d2924]') + '">' + icon(m.icon, 20) +
           (n ? '<span class="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-[#bc493f] ring-2 ring-white"></span>' : '') + '</a>'
         );
       }
       return (
         '<a href="#' + m.path + '"' + (on ? ' aria-current="page"' : '') + ' class="side-link relative flex h-12 items-center gap-3 rounded-xl px-3.5 text-[15px] font-semibold transition ' +
-        (on ? 'bg-brand-tint text-brand-deep' : 'text-[#4b5751] hover:bg-[#f0f3ef] hover:text-[#1d2924]') + '">' +
+        (on ? 'bg-brand-tint text-brand-deep' : 'text-[#4b5751] hover:bg-[#eeede9] hover:text-[#1d2924]') + '">' +
         '<span class="' + (on ? 'text-brand' : 'text-[#7a847f]') + '">' + icon(m.icon, 20) + '</span><span class="flex-1">' + esc(m.label) + '</span>' +
         (n ? '<span class="min-w-[22px] rounded-full bg-[#bc493f] px-1.5 py-0.5 text-center text-xs font-bold text-white" aria-label="안 읽은 알림 ' + n + '개">' + n + '</span>' : '') + '</a>'
       );
     }).join('');
     return bottom
-      ? '<nav aria-label="주 메뉴" class="fixed inset-x-0 bottom-0 z-40 flex h-[76px] items-start justify-around border-t border-[#e1e5e0] bg-white/95 px-1 pt-2 backdrop-blur lg:hidden">' + links + '</nav>'
+      ? '<nav aria-label="주 메뉴" class="fixed inset-x-0 bottom-0 z-40 flex h-[76px] items-start justify-around border-t border-[#dfdbd1] bg-white/95 px-1 pt-2 backdrop-blur lg:hidden">' + links + '</nav>'
       : '<nav aria-label="주 메뉴" class="flex flex-col gap-1">' + links + '</nav>';
   };
 
@@ -480,7 +480,7 @@
     if (foldable) {
       var chips = open ? '' :
         (p.attach ? '<span class="flex items-center gap-1 rounded-full bg-brand-tint px-2.5 py-1 text-xs font-bold text-brand-ink">' + icon('chart', 13) + '그래프 첨부</span>' : '') +
-        (p.photo ? '<span class="flex items-center gap-1 rounded-full bg-[#eef0ed] px-2.5 py-1 text-xs font-bold text-[#4b5751]">' + icon('image', 13) + '사진 첨부</span>' : '');
+        (p.photo ? '<span class="flex items-center gap-1 rounded-full bg-[#e9e7e1] px-2.5 py-1 text-xs font-bold text-[#4b5751]">' + icon('image', 13) + '사진 첨부</span>' : '');
       html += '<div class="mt-2 flex flex-wrap items-center gap-2">' + chips +
         '<button data-action="' + o.toggleAction + '" data-id="' + esc(p.id) + '" aria-expanded="' + !!open + '" class="flex items-center gap-1 text-sm font-bold text-brand-ink hover:underline">' +
         (open ? '접기' : '더 보기') + '<span class="' + (open ? '-rotate-90' : 'rotate-90') + '">' + icon('chevron', 14) + '</span></button></div>';
@@ -503,7 +503,7 @@
     }
     if (o.variant === 'row') {
       return (
-        '<tr' + open + ' class="cursor-pointer border-b border-[#f0f2ef] last:border-0 hover:bg-[#fafbf9]"><td class="py-3.5">' + ui.Tag({ label: p.category }) + '</td>' +
+        '<tr' + open + ' class="cursor-pointer border-b border-[#e9e7e1] last:border-0 hover:bg-[#faf9f7]"><td class="py-3.5">' + ui.Tag({ label: p.category }) + '</td>' +
         '<td class="max-w-[280px] truncate py-3.5 text-[13px] font-semibold text-[#26322d] 2xl:text-sm">' + esc(p.title) + '</td>' +
         '<td class="py-3.5 text-[13px] text-[#68736d] 2xl:text-[13px]">' + esc(p.author) + '</td>' +
         '<td class="py-3.5 text-[13px] text-[#68736d] 2xl:text-[13px]">' + reaction + '</td>' +
@@ -518,9 +518,9 @@
       '<h3' + open + ' class="mt-4 cursor-pointer text-lg font-bold leading-7 tracking-[-0.02em] text-[#1d2924] hover:underline">' + esc(p.title) + '</h3>' +
       bodyBlock(p, o) +
       '<div class="mt-4 flex items-center gap-1 text-sm text-[#68736d]">' +
-      '<button data-action="' + likeA + '" data-id="' + esc(p.id) + '" aria-pressed="' + !!p.liked + '" class="flex h-10 items-center gap-1.5 rounded-full px-3 font-semibold transition hover:bg-[#f0f2ef] ' + (p.liked ? 'text-[#bc493f]' : '') + '">' + icon('heart', 17) + '공감 ' + (p.likes || 0) + '</button>' +
-      '<button' + open + ' class="flex h-10 items-center gap-1.5 rounded-full px-3 font-semibold hover:bg-[#f0f2ef]">' + icon('comment', 17) + '댓글 ' + (p.comments || []).length + '</button>' +
-      '<button data-action="' + shareA + '" class="flex h-10 items-center gap-1.5 rounded-full px-3 font-semibold hover:bg-[#f0f2ef]">' + icon('share', 17) + '카카오톡 공유</button></div></article>'
+      '<button data-action="' + likeA + '" data-id="' + esc(p.id) + '" aria-pressed="' + !!p.liked + '" class="flex h-10 items-center gap-1.5 rounded-full px-3 font-semibold transition hover:bg-[#e9e7e1] ' + (p.liked ? 'text-[#bc493f]' : '') + '">' + icon('heart', 17) + '공감 ' + (p.likes || 0) + '</button>' +
+      '<button' + open + ' class="flex h-10 items-center gap-1.5 rounded-full px-3 font-semibold hover:bg-[#e9e7e1]">' + icon('comment', 17) + '댓글 ' + (p.comments || []).length + '</button>' +
+      '<button data-action="' + shareA + '" class="flex h-10 items-center gap-1.5 rounded-full px-3 font-semibold hover:bg-[#e9e7e1]">' + icon('share', 17) + '카카오톡 공유</button></div></article>'
     );
   };
 
@@ -529,7 +529,7 @@
   var SEG_COLS = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' }; // 클래스 이름은 통째로 적어야 CSS에 들어가요
   ui.Segmented = function (o) {
     return (
-      '<fieldset class="' + (o.cls || 'mt-6') + '"><legend class="text-sm font-bold text-[#45524b]">' + esc(o.legend) + '</legend><div class="mt-3 grid ' + (SEG_COLS[o.items.length] || 'grid-cols-3') + ' rounded-xl bg-[#eef0ed] p-1">' +
+      '<fieldset class="' + (o.cls || 'mt-6') + '"><legend class="text-sm font-bold text-[#45524b]">' + esc(o.legend) + '</legend><div class="mt-3 grid ' + (SEG_COLS[o.items.length] || 'grid-cols-3') + ' rounded-xl bg-[#e9e7e1] p-1">' +
       o.items.map(function (c) {
         return '<button type="button" data-action="' + o.action + '" data-value="' + esc(c) + '" class="rounded-lg py-3 text-sm font-bold transition ' + (o.value === c ? 'bg-white text-brand shadow-sm' : 'text-[#68736d]') + '">' + esc(c) + '</button>';
       }).join('') + '</div></fieldset>'
@@ -538,14 +538,14 @@
 
   /* ---------- 입력 칸(라벨 포함) ----------
      { type: 'input'|'textarea'|'select', label, optional, name(data-input/data-change 이름), value, placeholder, required, maxlength, rows, options: [[값, 글자]], hint } */
-  var FIELD = 'w-full rounded-xl border border-[#d8ded9] px-4 text-sm outline-none placeholder:text-[#a0a7a3] focus:border-[#789087] focus:ring-3 focus:ring-[#789087]/10';
+  var FIELD = 'w-full rounded-xl border border-[#dbd7cc] px-4 text-sm outline-none placeholder:text-[#a0a7a3] focus:border-[#789087] focus:ring-3 focus:ring-[#789087]/10';
   ui.Field = function (o) {
     var type = o.type || 'input', control;
     var req = o.required ? ' required' : '';
     if (type === 'textarea') {
       control = '<textarea data-input="' + o.name + '"' + req + ' rows="' + (o.rows || 6) + '" placeholder="' + esc(o.placeholder || '') + '" class="resize-y py-3.5 leading-6 ' + FIELD + '">' + esc(o.value) + '</textarea>';
     } else if (type === 'select') {
-      control = '<select data-change="' + o.name + '" class="h-12 w-full rounded-xl border border-[#d8ded9] bg-white px-4 text-sm font-semibold text-[#334039] outline-none focus:border-[#789087]">' +
+      control = '<select data-change="' + o.name + '" class="h-12 w-full rounded-xl border border-[#dbd7cc] bg-white px-4 text-sm font-semibold text-[#334039] outline-none focus:border-[#789087]">' +
         o.options.map(function (op) { return '<option value="' + esc(op[0]) + '"' + (o.value === op[0] ? ' selected' : '') + '>' + esc(op[1]) + '</option>'; }).join('') + '</select>';
     } else {
       control = '<input value="' + esc(o.value) + '" data-input="' + o.name + '"' + req + (o.maxlength ? ' maxlength="' + o.maxlength + '"' : '') + ' placeholder="' + esc(o.placeholder || '') + '" class="' + (o.tall ? 'h-13 py-3.5' : 'h-12') + ' ' + FIELD + '">';
@@ -561,9 +561,9 @@
      { label, photo(미리보기 주소), changeName, clearAction } */
   ui.PhotoPicker = function (o) {
     var body = o.photo
-      ? '<div class="relative mt-3 overflow-hidden rounded-2xl bg-[#f3f5f2]"><img src="' + esc(o.photo) + '" alt="첨부 사진 미리보기" class="h-52 w-full object-cover">' +
+      ? '<div class="relative mt-3 overflow-hidden rounded-2xl bg-[#eeede9]"><img src="' + esc(o.photo) + '" alt="첨부 사진 미리보기" class="h-52 w-full object-cover">' +
         '<button type="button" data-action="' + o.clearAction + '" aria-label="첨부 사진 제거" class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#59655f] shadow-sm">' + icon('close', 16) + '</button></div>'
-      : '<label class="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#d9dfda] bg-[#fafbf9] px-5 py-5 text-sm font-bold text-[#4d5b53] hover:border-[#a9b5ae]">' +
+      : '<label class="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#dbd7cc] bg-[#faf9f7] px-5 py-5 text-sm font-bold text-[#4d5b53] hover:border-[#a9b5ae]">' +
         icon('plus', 17) + '사진 선택<input type="file" accept="image/*" class="sr-only" data-change="' + o.changeName + '"></label>';
     return '<div class="mt-5"><p class="text-sm font-bold text-[#45524b]">' + esc(o.label || '사진 첨부') + (o.optional ? ' <span class="font-medium text-[#6b7570]">(선택)</span>' : '') + '</p>' + body + '</div>';
   };
@@ -571,7 +571,7 @@
   /* ---------- 모달 아래 버튼 줄: { cancelLabel, submitLabel } ---------- */
   ui.FormActions = function (o) {
     return (
-      '<div class="mt-7 flex justify-end gap-3"><button type="button" data-action="modal-close" class="h-12 rounded-xl bg-[#f0f2ef] px-6 text-sm font-bold text-[#536159]">' + esc(o.cancelLabel || '취소') + '</button>' +
+      '<div class="mt-7 flex justify-end gap-3"><button type="button" data-action="modal-close" class="h-12 rounded-xl bg-[#e9e7e1] px-6 text-sm font-bold text-[#536159]">' + esc(o.cancelLabel || '취소') + '</button>' +
       '<button type="submit" class="h-12 rounded-xl bg-brand px-7 text-sm font-bold text-white hover:bg-brand-hover">' + esc(o.submitLabel || '확인') + '</button></div>'
     );
   };
@@ -590,7 +590,7 @@
     var size = (o && o.size) || 'sm';
     return (
       '<button type="button" data-action="modal-close" aria-label="닫기" class="flex ' +
-      (size === 'lg' ? 'h-11 w-11 bg-[#f0f2ef] text-[#67716c]' : 'h-9 w-9 bg-[#f1f3f0] text-[#66716b]') + ' items-center justify-center rounded-full">' +
+      (size === 'lg' ? 'h-11 w-11 bg-[#e9e7e1] text-[#67716c]' : 'h-9 w-9 bg-[#eeede9] text-[#66716b]') + ' items-center justify-center rounded-full">' +
       icon('close', size === 'lg' ? 19 : 17) + '</button>'
     );
   };
